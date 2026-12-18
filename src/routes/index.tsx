@@ -38,7 +38,7 @@ export const Route = createFileRoute("/")({
     links: [
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@300;400;500;600;700&display=swap",
       },
     ],
   }),
@@ -65,7 +65,7 @@ const CSS = `
 .gw .h-xl { font-size:clamp(40px,6.4vw,96px); margin-bottom:44px; }
 .gw .h-lg { font-size:clamp(34px,5vw,72px); margin-bottom:40px; }
 .gw .lead { font-size:clamp(17px,1.8vw,21px); line-height:1.75; color:var(--cream); margin-bottom:22px; }
-.gw .soft { font-family:'Cormorant Garamond',serif; font-style:italic; }
+.gw .soft { font-family:'Poppins',sans-serif; font-weight:500; font-style:normal; }
 
 .gw .light { background:var(--cream); color:var(--ink); }
 .gw .light p { color:color-mix(in oklab, var(--ink) 82%, transparent); }
@@ -94,7 +94,7 @@ const CSS = `
 .gw .hero > *:not(.hero-bg) { position:relative; z-index:1; }
 .gw .hero-label { font-size:11px; font-weight:500; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold); margin-bottom:18px; animation:gwUp 1s 0.3s both; }
 .gw .hero-title { font-size:clamp(64px,19vw,300px); line-height:0.88; margin-bottom:30px; margin-left:-0.03em; animation:gwUp 1s 0.5s both; }
-.gw .hero-slogan { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:clamp(23px,3.1vw,44px); line-height:1.25; color:var(--cream); max-width:900px; animation:gwUp 1s 0.8s both; }
+.gw .hero-slogan { font-family:'Poppins',sans-serif; font-weight:500; font-style:normal; font-size:clamp(21px,2.6vw,36px); line-height:1.25; color:var(--cream); max-width:900px; animation:gwUp 1s 0.8s both; }
 .gw .hero-slogan b { font-weight:600; color:var(--gold-l); }
 .gw .hero > .hero-video-toggle { position:absolute; z-index:2; top:86px; right:52px; border:1px solid color-mix(in oklab, var(--cream) 45%, transparent); background:color-mix(in oklab, var(--ink) 58%, transparent); color:var(--cream); padding:10px 15px; font-family:'Poppins',sans-serif; font-size:10px; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; cursor:pointer; backdrop-filter:blur(8px); }
 .gw .hero > .hero-video-toggle:hover, .gw .hero > .hero-video-toggle:focus-visible { background:color-mix(in oklab, var(--ink) 85%, transparent); border-color:var(--gold); }
@@ -110,7 +110,7 @@ const CSS = `
 .gw .card ul { list-style:none; display:flex; flex-direction:column; gap:14px; margin-bottom:30px; }
 .gw .card li { font-size:15px; line-height:1.65; color:var(--body); padding-left:18px; position:relative; }
 .gw .card li::before { content:''; position:absolute; left:0; top:11px; width:8px; height:2px; background:var(--gold); }
-.gw .card-inner { margin-top:auto; padding-top:22px; border-top:1px solid var(--line); font-family:'Cormorant Garamond',serif; font-style:italic; font-size:clamp(19px,1.9vw,23px); line-height:1.35; color:var(--gold-l); }
+.gw .card-inner { margin-top:auto; padding-top:22px; border-top:1px solid var(--line); font-family:'Poppins',sans-serif; font-weight:500; font-style:normal; font-size:clamp(19px,1.9vw,23px); line-height:1.35; color:var(--gold-l); }
 
 .gw .punch { background:var(--ink2); text-align:center; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
 .gw .punch .shout { font-size:clamp(34px,5.6vw,84px); max-width:1000px; margin:0 auto 48px; }
@@ -123,8 +123,8 @@ const CSS = `
 .gw .notbox { border-left:3px solid var(--gold); background:var(--ink2); padding:40px 44px; margin:56px 0; }
 .gw .notbox ul { list-style:none; display:flex; flex-direction:column; gap:12px; }
 .gw .notbox li { font-size:15px; color:var(--body); text-decoration:line-through; text-decoration-color:color-mix(in oklab, var(--gold) 70%, transparent); }
-.gw .statement { font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:600; font-size:clamp(26px,3.4vw,46px); line-height:1.25; color:var(--cream); }
-.gw .statement em { font-style:italic; color:var(--gold-l); }
+.gw .statement { font-family:'Poppins',sans-serif; font-weight:500; font-style:normal; font-weight:600; font-size:clamp(26px,3.4vw,46px); line-height:1.25; color:var(--cream); }
+.gw .statement em { font-style:normal; color:var(--gold-l); }
 .gw .light .statement { color:var(--ink); } .gw .light .statement em { color:var(--bronze); }
 
 .gw .checks { list-style:none; margin-top:20px; border-top:1px solid var(--line-d); }
@@ -170,7 +170,7 @@ const CSS = `
 .gw .quote { background:var(--ink2); padding:44px 40px; }
 .gw .quote .label { margin-bottom:18px; }
 .gw .quote-text { font-size:clamp(15px,1.5vw,17px); color:var(--body); margin-bottom:16px; }
-.gw .quote-result { font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:600; font-size:clamp(19px,2vw,24px); line-height:1.35; color:var(--gold-l); }
+.gw .quote-result { font-family:'Poppins',sans-serif; font-weight:500; font-style:normal; font-weight:600; font-size:clamp(19px,2vw,24px); line-height:1.35; color:var(--gold-l); }
 .gw .quote-meta { display:block; margin-top:18px; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); }
 
 .gw .offer-box { border:1px solid color-mix(in oklab, var(--gold) 30%, transparent); padding:52px 48px; margin-top:56px; background:var(--ink); }
@@ -184,7 +184,7 @@ const CSS = `
 .gw .price-amount { font-family:'Anton',sans-serif; font-size:clamp(64px,9vw,120px); line-height:1; color:var(--gold); margin-bottom:14px; }
 .gw .price-note { font-size:14px; color:var(--muted); margin-bottom:40px; }
 
-.gw .sig { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:38px; color:var(--gold); display:block; margin-top:36px; line-height:1.2; }
+.gw .sig { font-family:'Poppins',sans-serif; font-weight:500; font-style:normal; font-size:30px; color:var(--gold); display:block; margin-top:36px; line-height:1.2; }
 .gw .sig-sub { font-size:12px; color:var(--muted); letter-spacing:0.1em; margin-top:8px; }
 
 .gw .faq-item { border-bottom:1px solid var(--line-d); }
@@ -198,7 +198,7 @@ const CSS = `
 .gw .final::before { content:'GEGENWIND'; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); font-family:'Anton',sans-serif; font-size:clamp(90px,24vw,400px); color:color-mix(in oklab, var(--gold) 4.5%, transparent); white-space:nowrap; pointer-events:none; }
 .gw .final-inner { position:relative; z-index:1; max-width:980px; margin:0 auto; }
 .gw .final .shout { font-size:clamp(46px,9vw,140px); line-height:0.95; margin-bottom:34px; }
-.gw .final-body { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:clamp(22px,2.6vw,34px); line-height:1.35; color:var(--cream); margin-bottom:52px; }
+.gw .final-body { font-family:'Poppins',sans-serif; font-weight:500; font-style:normal; font-size:clamp(22px,2.6vw,34px); line-height:1.35; color:var(--cream); margin-bottom:52px; }
 .gw .final-details { font-size:12px; color:var(--muted); margin-top:30px; letter-spacing:0.06em; line-height:2.1; }
 
 .gw .media-section { padding:0; background:var(--ink); }

@@ -329,13 +329,13 @@ function DankePage() {
               <>
                 Schön, dass du da&nbsp;bist,
                 <br />
-                <span className="italic text-[color:var(--gold)]">{firstName}</span>.
+                <span className="font-medium text-[color:var(--gold)]">{firstName}</span>.
               </>
             ) : (
               <>
                 Schön, dass du
                 <br />
-                <span className="italic text-[color:var(--gold)]">da bist</span>.
+                <span className="font-medium text-[color:var(--gold)]">da bist</span>.
               </>
             )}
           </h1>
@@ -344,7 +344,7 @@ function DankePage() {
             Deine Anmeldung ist angekommen. Ich melde mich innert 48&nbsp;Stunden persönlich
             bei dir, um den ersten Termin zu vereinbaren.
           </p>
-          <p className="mx-auto mt-4 max-w-xl text-sm text-[color:var(--text-muted)] italic">
+          <p className="mx-auto mt-4 max-w-xl text-sm text-[color:var(--text-muted)] font-medium">
             Bis dahin - atme. Du hast den ersten Schritt gemacht. Jetzt geht es aufwärts.
           </p>
           <p className="mx-auto mt-6 max-w-xl text-sm text-[color:var(--text-muted)]">
@@ -430,7 +430,7 @@ function DownloadCard({
 function Step({ n, text }: { n: string; text: string }) {
   return (
     <li className="flex gap-5">
-      <span className="text-display text-2xl italic text-[color:var(--gold)] leading-none pt-1">
+      <span className="text-display text-2xl text-[color:var(--gold)] leading-none pt-1">
         {n}
       </span>
       <span className="flex-1 leading-relaxed">{text}</span>

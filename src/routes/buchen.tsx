@@ -21,7 +21,7 @@ export const Route = createFileRoute("/buchen")({
     links: [
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Poppins:ital,wght@0,300;0,400;1,300&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@300;400;500;600;700&display=swap",
       },
     ],
   }),
@@ -51,13 +51,13 @@ const CSS = `
     color: var(--brand-orange-deep); margin-bottom: 18px; text-align: center;
   }
   .bk-title {
-    font-family: "Cormorant Garamond", serif;
+    font-family: var(--font-display);
     font-size: clamp(40px, 7vw, 72px);
-    font-weight: 300; line-height: 1.05;
+    font-weight: 400; line-height: 1.05; text-transform: uppercase;
     text-align: center; color: var(--brand-forest);
     margin-bottom: 18px;
   }
-  .bk-title em { font-style: italic; color: var(--brand-orange-deep); }
+  .bk-title em { font-style: normal; color: var(--brand-orange-deep); }
   .bk-sub {
     text-align: center;
     max-width: 620px; margin: 0 auto 48px;
