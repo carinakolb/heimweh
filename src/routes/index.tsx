@@ -38,7 +38,7 @@ export const Route = createFileRoute("/")({
     links: [
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@300;400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap",
       },
     ],
   }),
@@ -53,9 +53,9 @@ const CSS = `
   --gold:var(--brand-orange); --gold-l:var(--brand-orange-light); --bronze:var(--brand-orange-deep);
   --body:color-mix(in oklab, var(--cream) 84%, transparent); --muted:color-mix(in oklab, var(--cream) 65%, transparent);
   --line:color-mix(in oklab, var(--cream) 10%, transparent); --line-d:color-mix(in oklab, var(--ink) 14%, transparent);
-  background:var(--ink); color:var(--cream); font-family:'Poppins',sans-serif; font-weight:300; line-height:1.8; overflow-x:hidden; position:relative;
+  background:var(--brand-beige); color:var(--cream); font-family:'Poppins',sans-serif; font-weight:300; line-height:1.8; overflow-x:hidden; position:relative;
 }
-.gw h1, .gw h2, .gw h3, .gw .shout { font-family:'Anton','Arial Narrow',sans-serif; font-weight:400; text-transform:uppercase; letter-spacing:0.012em; line-height:1.02; }
+.gw h1, .gw h2, .gw h3, .gw .shout { font-family:var(--font-display); font-weight:800; text-transform:uppercase; letter-spacing:0.012em; line-height:1.02; }
 .gw h1 em, .gw h2 em, .gw h3 em, .gw .shout em { font-style:normal; color:var(--gold); }
 .gw p { font-size:clamp(15px,1.45vw,17px); color:var(--body); }
 .gw .wrap { max-width:1080px; margin:0 auto; }
@@ -79,11 +79,11 @@ const CSS = `
 
 .gw nav { position:fixed; top:0; left:0; right:0; z-index:100; padding:14px 52px; display:flex; justify-content:space-between; align-items:center; gap:16px; background:color-mix(in oklab, var(--ink) 90%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
 .gw .nav-logo { font-size:12px; font-weight:500; letter-spacing:0.28em; text-transform:uppercase; color:var(--gold); text-decoration:none; }
-.gw .nav-cta { font-size:11px; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--ink); background:var(--gold); text-decoration:none; padding:11px 20px; transition:background 0.3s; white-space:nowrap; }
+.gw .nav-cta { font-size:11px; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-surface); background:var(--gold); text-decoration:none; padding:11px 20px; transition:background 0.3s; white-space:nowrap; }
 .gw .nav-cta:hover { background:var(--gold-l); }
 
 .gw .btn { display:inline-flex; align-items:center; justify-content:center; text-align:center; min-height:56px; font-family:'Poppins',sans-serif; font-size:12px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; text-decoration:none; padding:18px 44px; transition:transform 0.3s, background 0.3s, color 0.3s; cursor:pointer; }
-.gw .btn-gold { background:var(--gold); color:var(--ink); }
+.gw .btn-gold { background:var(--gold); color:var(--brand-surface); }
 .gw .btn-gold:hover { background:var(--gold-l); transform:translateY(-2px); }
 .gw .btn-dark { background:var(--ink); color:var(--cream); }
 .gw .btn-dark:hover { background:var(--ink3); transform:translateY(-2px); }
@@ -93,19 +93,19 @@ const CSS = `
 .gw .hero::after { content:''; position:absolute; inset:0; z-index:0; pointer-events:none; background:linear-gradient(to bottom, color-mix(in oklab, var(--ink) 50%, transparent) 0%, color-mix(in oklab, var(--ink) 55%, transparent) 50%, color-mix(in oklab, var(--ink) 94%, transparent) 100%); }
 .gw .hero > *:not(.hero-bg) { position:relative; z-index:1; }
 .gw .hero-label { font-size:11px; font-weight:500; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold); margin-bottom:18px; animation:gwUp 1s 0.3s both; }
-.gw .hero-title { font-size:clamp(64px,19vw,300px); line-height:0.88; margin-bottom:30px; margin-left:-0.03em; animation:gwUp 1s 0.5s both; }
+.gw .hero-title { font-size:clamp(34px,12.4vw,184px); line-height:1; margin-bottom:30px; margin-left:-0.03em; animation:gwUp 1s 0.5s both; }
 .gw .hero-slogan { font-family:'Poppins',sans-serif; font-weight:500; font-style:normal; font-size:clamp(21px,2.6vw,36px); line-height:1.25; color:var(--cream); max-width:900px; animation:gwUp 1s 0.8s both; }
 .gw .hero-slogan b { font-weight:600; color:var(--gold-l); }
 .gw .hero > .hero-video-toggle { position:absolute; z-index:2; top:86px; right:52px; border:1px solid color-mix(in oklab, var(--cream) 45%, transparent); background:color-mix(in oklab, var(--ink) 58%, transparent); color:var(--cream); padding:10px 15px; font-family:'Poppins',sans-serif; font-size:10px; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; cursor:pointer; backdrop-filter:blur(8px); }
 .gw .hero > .hero-video-toggle:hover, .gw .hero > .hero-video-toggle:focus-visible { background:color-mix(in oklab, var(--ink) 85%, transparent); border-color:var(--gold); }
 
-.gw .strip { background:var(--gold); color:var(--ink); padding:22px 52px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px 32px; }
-.gw .strip span { font-family:'Anton',sans-serif; text-transform:uppercase; font-size:clamp(18px,2.4vw,30px); letter-spacing:0.03em; line-height:1.2; }
+.gw .strip { background:var(--gold); color:var(--brand-surface); padding:22px 52px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px 32px; }
+.gw .strip span { font-family:var(--font-display); font-weight:800; text-transform:uppercase; font-size:clamp(18px,2.4vw,30px); letter-spacing:0.03em; line-height:1.2; }
 .gw .strip span.cut { text-decoration:line-through; text-decoration-thickness:3px; opacity:0.55; }
 
 .gw .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:var(--line); margin-top:64px; }
 .gw .card { background:var(--ink2); padding:44px 36px 40px; display:flex; flex-direction:column; }
-.gw .card-num { font-family:'Anton',sans-serif; font-size:15px; letter-spacing:0.1em; color:var(--gold); margin-bottom:14px; }
+.gw .card-num { font-family:var(--font-display); font-weight:800; font-size:15px; letter-spacing:0.1em; color:var(--gold); margin-bottom:14px; }
 .gw .card h3 { font-size:clamp(26px,2.6vw,34px); margin-bottom:26px; }
 .gw .card ul { list-style:none; display:flex; flex-direction:column; gap:14px; margin-bottom:30px; }
 .gw .card li { font-size:15px; line-height:1.65; color:var(--body); padding-left:18px; position:relative; }
@@ -118,7 +118,7 @@ const CSS = `
 .gw .saetze { list-style:none; margin:20px 0 56px; border-top:2px solid var(--ink); }
 .gw .saetze li { display:flex; align-items:baseline; gap:28px; padding:22px 0 18px; border-bottom:1px solid var(--line-d); }
 .gw .saetze .n { font-size:12px; font-weight:600; letter-spacing:0.14em; color:var(--bronze); flex-shrink:0; width:26px; }
-.gw .saetze .t { font-family:'Anton',sans-serif; text-transform:uppercase; font-size:clamp(28px,5.2vw,70px); line-height:1.04; letter-spacing:0.012em; color:var(--ink); }
+.gw .saetze .t { font-family:var(--font-display); font-weight:800; text-transform:uppercase; font-size:clamp(28px,5.2vw,70px); line-height:1.04; letter-spacing:0.012em; color:var(--ink); }
 
 .gw .notbox { border-left:3px solid var(--gold); background:var(--ink2); padding:40px 44px; margin:56px 0; }
 .gw .notbox ul { list-style:none; display:flex; flex-direction:column; gap:12px; }
@@ -132,7 +132,7 @@ const CSS = `
 .gw .checks li::before { content:''; width:14px; height:14px; background:var(--bronze); flex-shrink:0; margin-top:8px; transform:rotate(45deg); }
 
 .gw .cta-bar { padding:56px 52px; background:var(--ink2); display:flex; align-items:center; justify-content:space-between; gap:32px 48px; flex-wrap:wrap; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
-.gw .cta-bar-text { font-family:'Anton',sans-serif; text-transform:uppercase; font-size:clamp(24px,3.2vw,44px); line-height:1.08; color:var(--cream); max-width:640px; }
+.gw .cta-bar-text { font-family:var(--font-display); font-weight:800; text-transform:uppercase; font-size:clamp(24px,3.2vw,44px); line-height:1.08; color:var(--cream); max-width:640px; }
 .gw .cta-bar.gold { background:var(--gold); border:none; }
 .gw .cta-bar.gold .cta-bar-text { color:var(--ink); }
 
@@ -142,12 +142,12 @@ const CSS = `
 
 .gw .moments { margin-top:64px; border-top:1px solid var(--line); }
 .gw .moment { display:grid; grid-template-columns:72px minmax(0,1fr); gap:8px 28px; padding:40px 0; border-bottom:1px solid var(--line); }
-.gw .moment-n { font-family:'Anton',sans-serif; font-size:44px; line-height:1; color:color-mix(in oklab, var(--gold) 45%, transparent); }
+.gw .moment-n { font-family:var(--font-display); font-weight:800; font-size:44px; line-height:1; color:color-mix(in oklab, var(--gold) 45%, transparent); }
 .gw .moment h3 { font-size:clamp(24px,3vw,40px); margin-bottom:14px; }
 
 .gw .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:var(--line); margin:64px 0; }
 .gw .step { background:var(--ink2); padding:48px 36px; }
-.gw .step-n { font-family:'Anton',sans-serif; font-size:76px; line-height:1; color:color-mix(in oklab, var(--gold) 22%, transparent); margin-bottom:12px; }
+.gw .step-n { font-family:var(--font-display); font-weight:800; font-size:76px; line-height:1; color:color-mix(in oklab, var(--gold) 22%, transparent); margin-bottom:12px; }
 .gw .step h3 { font-size:30px; margin-bottom:14px; color:var(--gold-l); }
 .gw .step p { font-size:15px; }
 .gw .learn { list-style:none; display:flex; flex-direction:column; gap:14px; margin:28px 0 48px; }
@@ -176,12 +176,12 @@ const CSS = `
 .gw .offer-box { border:1px solid color-mix(in oklab, var(--gold) 30%, transparent); padding:52px 48px; margin-top:56px; background:var(--ink); }
 .gw .offer-item { display:grid; grid-template-columns:72px minmax(0,1fr); gap:24px; padding:28px 0; border-bottom:1px solid var(--line); }
 .gw .offer-item:first-of-type { padding-top:0; } .gw .offer-item:last-child { border-bottom:none; padding-bottom:0; }
-.gw .offer-n { font-family:'Anton',sans-serif; font-size:46px; line-height:1; color:var(--gold); }
+.gw .offer-n { font-family:var(--font-display); font-weight:800; font-size:46px; line-height:1; color:var(--gold); }
 .gw .offer-t { font-size:clamp(17px,1.8vw,21px); font-weight:500; color:var(--cream); margin-bottom:6px; line-height:1.4; }
 .gw .offer-b { font-size:14px; color:var(--muted); }
 .gw .why { border:1px solid color-mix(in oklab, var(--gold) 30%, transparent); border-top:none; padding:36px 48px; background:var(--ink2); }
 .gw .price { text-align:center; padding:80px 24px 0; }
-.gw .price-amount { font-family:'Anton',sans-serif; font-size:clamp(64px,9vw,120px); line-height:1; color:var(--gold); margin-bottom:14px; }
+.gw .price-amount { font-family:var(--font-display); font-weight:800; font-size:clamp(64px,9vw,120px); line-height:1; color:var(--gold); margin-bottom:14px; }
 .gw .price-note { font-size:14px; color:var(--muted); margin-bottom:40px; }
 
 .gw .sig { font-family:'Poppins',sans-serif; font-weight:500; font-style:normal; font-size:30px; color:var(--gold); display:block; margin-top:36px; line-height:1.2; }
@@ -195,7 +195,7 @@ const CSS = `
 .gw .faq-a { padding:0 0 28px; max-width:760px; }
 
 .gw .final { text-align:center; padding:170px 52px; position:relative; overflow:hidden; background:radial-gradient(ellipse at center, color-mix(in oklab, var(--gold) 20%, transparent) 0%, var(--ink) 66%); }
-.gw .final::before { content:'GEGENWIND'; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); font-family:'Anton',sans-serif; font-size:clamp(90px,24vw,400px); color:color-mix(in oklab, var(--gold) 4.5%, transparent); white-space:nowrap; pointer-events:none; }
+.gw .final::before { content:'GEGENWIND'; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); font-family:var(--font-display); font-weight:800; font-size:clamp(90px,24vw,400px); color:color-mix(in oklab, var(--gold) 4.5%, transparent); white-space:nowrap; pointer-events:none; }
 .gw .final-inner { position:relative; z-index:1; max-width:980px; margin:0 auto; }
 .gw .final .shout { font-size:clamp(46px,9vw,140px); line-height:0.95; margin-bottom:34px; }
 .gw .final-body { font-family:'Poppins',sans-serif; font-weight:500; font-style:normal; font-size:clamp(22px,2.6vw,34px); line-height:1.35; color:var(--cream); margin-bottom:52px; }
@@ -210,7 +210,7 @@ const CSS = `
 .gw .media-tall { height:min(78vh,760px); }
 .gw .media-wide { height:min(62vh,620px); }
 .gw .media-video { height:min(72vh,680px); }
-.gw .media-caption { position:absolute; left:52px; bottom:36px; right:52px; z-index:2; font-family:'Anton',sans-serif; text-transform:uppercase; font-size:clamp(22px,3.2vw,44px); line-height:1.05; color:var(--cream); text-shadow:0 2px 30px color-mix(in oklab, var(--ink) 70%, transparent); pointer-events:none; }
+.gw .media-caption { position:absolute; left:52px; bottom:36px; right:52px; z-index:2; font-family:var(--font-display); font-weight:800; text-transform:uppercase; font-size:clamp(22px,3.2vw,44px); line-height:1.05; color:var(--cream); text-shadow:0 2px 30px color-mix(in oklab, var(--ink) 70%, transparent); pointer-events:none; }
 .gw .media-frame::after { content:''; position:absolute; inset:0; background:linear-gradient(to top, color-mix(in oklab, var(--ink) 72%, transparent), transparent 55%); pointer-events:none; z-index:1; }
 
 .gw footer { padding:48px 52px; border-top:1px solid var(--line); }
@@ -218,6 +218,24 @@ const CSS = `
 .gw .footer-contact a { color:var(--gold); text-decoration:none; }
 .gw .footer-contact a:hover { color:var(--gold-l); }
 .gw .footer-copy { font-size:11px; color:color-mix(in oklab, var(--cream) 30%, transparent); margin-top:18px; }
+
+/* Exact palette and surface-specific text contrast. */
+.gw .hero, .gw .dark-panel, .gw .cta-bar { --cream:var(--brand-surface); --body:var(--brand-surface); --muted:var(--brand-surface); color:var(--brand-surface); background-color:var(--ink); }
+.gw .dark-panel { background:var(--ink); }
+.gw .hero-title { color:var(--brand-surface); letter-spacing:-0.045em; }
+.gw .light { --body:var(--ink); --muted:var(--ink); }
+.gw .light p { color:var(--ink); }
+.gw .light .quote, .gw .light .step { background:var(--brand-surface); color:var(--ink); }
+.gw .light .quote-result, .gw .light .statement em, .gw .light .step h3 { color:var(--gold); }
+.gw .light .quote-meta, .gw .light .sig-sub { color:var(--ink); }
+.gw .cta-bar.gold { background:var(--gold); }
+.gw .cta-bar.gold .cta-bar-text { color:var(--brand-surface); }
+.gw .cta-bar .btn-dark { color:var(--brand-surface); }
+.gw footer { color:var(--ink); }
+.gw .footer-contact, .gw .footer-copy { color:var(--ink); }
+.gw .h-xl { font-size:clamp(34px,5.4vw,76px); }
+.gw .h-lg { font-size:clamp(30px,4.6vw,64px); }
+.gw .media-caption { color:var(--brand-surface); }
 
 @keyframes gwUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:none; } }
 
@@ -536,7 +554,7 @@ function Index() {
       </Media>
 
       {/* SPIEGEL */}
-      <section id="kennst">
+      <section id="kennst" className="dark-panel">
         <div className="wrap">
           <span className="label reveal">Kommt dir das bekannt vor?</span>
           <h2 className="h-xl reveal d1">In deinem Kopf sagst du es.<br /><em>Laut sagst du es nie.</em></h2>
@@ -556,7 +574,7 @@ function Index() {
       </section>
 
       {/* PUNCH */}
-      <section className="punch">
+      <section className="punch dark-panel">
         <p className="shout reveal">
           Die Frau in deinem Kopf ist stark, mutig und unerschütterlich.<br />
           <em>Es gibt sie. Sie kam nur noch nie raus.</em>
@@ -585,7 +603,7 @@ function Index() {
       </Media>
 
       {/* REFRAME */}
-      <section>
+      <section className="light">
         <div className="wrap">
           <span className="label reveal">Die Wahrheit über Gegenwind</span>
           <h2 className="h-xl reveal d1">Ein Flugzeug hebt nicht mit Rückenwind ab.<br /><em>Es startet gegen den Wind.</em></h2>
@@ -627,7 +645,7 @@ function Index() {
       </Media>
 
       {/* WENDE */}
-      <section className="turn">
+      <section className="turn dark-panel">
         <span className="label reveal">Und dann</span>
         <p className="shout reveal d1">dreht <em>der Wind.</em></p>
         <p className="reveal d2">Nicht weil plötzlich alle einverstanden sind. Sondern weil du stehen bleibst.</p>
@@ -635,7 +653,7 @@ function Index() {
       </section>
 
       {/* DESIRE */}
-      <section>
+      <section className="light">
         <div className="wrap">
           <span className="label reveal">Lass uns vorspulen</span>
           <h2 className="h-xl reveal d1">So sieht es aus,<br /><em>wenn du Raum einnimmst.</em></h2>
@@ -656,7 +674,7 @@ function Index() {
       <CtaBar text="Dieses Leben wartet nicht auf Erlaubnis." button="Ich nehme meinen Raum ein." />
 
       {/* METHODE */}
-      <section>
+      <section className="light">
         <div className="wrap">
           <span className="label reveal">Wie es wirkt</span>
           <h2 className="h-xl reveal d1">Nicht lauter werden.<br /><em>Standhaft werden.</em></h2>
@@ -727,7 +745,7 @@ function Index() {
       <CtaBar text="Diese Version von dir gibt es schon." button="Ich hole sie raus." />
 
       {/* STIMMEN */}
-      <section>
+      <section className="light">
         <div className="wrap">
           <span className="label reveal">Stimmen</span>
           <h2 className="h-xl reveal d1">Was passiert, wenn eine Frau aufhört,<br /><em>sich klein zu halten.</em></h2>
@@ -765,7 +783,7 @@ function Index() {
       </Media>
 
       {/* ANGEBOT */}
-      <section id="angebot" style={{ background: "var(--ink2)" }}>
+      <section id="angebot" className="dark-panel">
         <div className="wrap">
           <span className="label reveal">Das Angebot</span>
           <h2 className="h-xl reveal d1">Gegenwind.<br /><em>Meine 1:1 Begleitung für dich.</em></h2>
@@ -809,7 +827,7 @@ function Index() {
       </section>
 
       {/* CARINA */}
-      <section>
+      <section className="light">
         <div className="wrap">
           <span className="label reveal">Wer ich bin</span>
           <h2 className="h-xl reveal d1">Ich passe in keine Reihe.<br /><em>Und genau das ist meine Stärke.</em></h2>
@@ -855,7 +873,7 @@ function Index() {
       </section>
 
       {/* FINAL */}
-      <section className="final">
+      <section className="final dark-panel">
         <div className="final-inner">
           <span className="label reveal">Hör gut zu</span>
           <p className="shout reveal d1">Du bist verdammt gut<br /><em>für diese Welt.</em></p>

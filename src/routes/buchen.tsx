@@ -21,7 +21,7 @@ export const Route = createFileRoute("/buchen")({
     links: [
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@300;400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap",
       },
     ],
   }),
@@ -53,7 +53,7 @@ const CSS = `
   .bk-title {
     font-family: var(--font-display);
     font-size: clamp(40px, 7vw, 72px);
-    font-weight: 400; line-height: 1.05; text-transform: uppercase;
+    font-weight: 800; line-height: 1.05; text-transform: uppercase;
     text-align: center; color: var(--brand-forest);
     margin-bottom: 18px;
   }

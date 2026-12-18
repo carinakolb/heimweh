@@ -408,7 +408,7 @@ function DownloadCard({
   return (
     <button
       onClick={onClick}
-      className="group relative flex flex-col items-start gap-4 border border-[color:var(--gold)]/30 bg-[color:var(--brown-mid)]/40 p-8 text-left transition-all hover:border-[color:var(--gold)] hover:bg-[color:var(--brown-warm)]/60"
+      className="group relative flex flex-col items-start gap-4 border border-[color:var(--gold)]/30 bg-[color:var(--brand-surface)] p-8 text-left transition-all hover:border-[color:var(--gold)] hover:bg-[color:var(--brand-surface)]"
     >
       <div className="flex w-full items-center justify-between">
         <span className="text-xs uppercase tracking-[0.3em] text-[color:var(--gold)]">PDF</span>

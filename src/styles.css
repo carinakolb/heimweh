@@ -75,29 +75,29 @@
 :root {
   --radius: 0;
   /* Carina Kolb: forest green, statement orange and warm beige */
-  --brand-forest: oklch(0.23 0.045 165);
-  --brand-forest-mid: oklch(0.28 0.045 165);
-  --brand-forest-soft: oklch(0.34 0.045 165);
-  --brand-orange: oklch(0.72 0.18 43);
-  --brand-orange-light: oklch(0.79 0.14 43);
-  --brand-orange-deep: oklch(0.49 0.15 40);
-  --brand-beige: oklch(0.93 0.025 75);
-  --brand-paper: oklch(0.88 0.03 75);
-  --brand-surface: oklch(0.98 0.01 75);
-  --background: var(--brand-forest);
-  --foreground: var(--brand-beige);
+  --brand-forest: oklch(0.3226406743 0.0397945133 163.9999718);
+  --brand-forest-mid: var(--brand-forest);
+  --brand-forest-soft: var(--brand-forest);
+  --brand-orange: oklch(0.6372326389 0.1838492255 36.4782955);
+  --brand-orange-light: var(--brand-orange);
+  --brand-orange-deep: var(--brand-orange);
+  --brand-beige: oklch(0.9072733772 0.0240688748 79.7361427);
+  --brand-paper: var(--brand-beige);
+  --brand-surface: oklch(1 0 0);
+  --background: var(--brand-beige);
+  --foreground: var(--brand-forest);
   --card: var(--brand-forest-mid);
   --card-foreground: var(--brand-beige);
   --popover: var(--brand-forest-mid);
   --popover-foreground: var(--brand-beige);
-  --primary: var(--brand-orange);
-  --primary-foreground: var(--brand-forest);
+  --primary: var(--brand-forest);
+  --primary-foreground: var(--brand-surface);
   --secondary: var(--brand-forest-soft);
   --secondary-foreground: var(--brand-beige);
   --muted: var(--brand-forest-mid);
   --muted-foreground: color-mix(in oklab, var(--brand-beige) 65%, transparent);
-  --accent: var(--brand-orange-light);
-  --accent-foreground: var(--brand-forest);
+  --accent: var(--brand-orange);
+  --accent-foreground: var(--brand-surface);
   --destructive: oklch(0.5 0.16 30);
   --destructive-foreground: oklch(0.955 0.018 85);
   --border: oklch(0.955 0.018 85 / 0.08);
@@ -110,11 +110,11 @@
   --brown-accent: var(--brand-forest-soft);
   --gold: var(--brand-orange);
   --gold-light: var(--brand-orange-light);
-  --cream: var(--brand-beige);
-  --text-body: color-mix(in oklab, var(--brand-beige) 84%, transparent);
-  --text-muted: color-mix(in oklab, var(--brand-beige) 65%, transparent);
+  --cream: var(--brand-forest);
+  --text-body: var(--brand-forest);
+  --text-muted: color-mix(in oklab, var(--brand-forest) 80%, transparent);
 
-  --font-display: "Anton", "Arial Narrow", sans-serif;
+  --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Poppins", ui-sans-serif, system-ui, sans-serif;
 
   --shadow-warm: 0 20px 60px -20px oklch(0 0 0 / 0.4);
@@ -182,8 +182,9 @@
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    font-weight: 500;
-    letter-spacing: -0.01em;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.025em;
   }
 }
 
