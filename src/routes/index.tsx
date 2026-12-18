@@ -85,7 +85,7 @@ const CSS = `
 .gw .btn { display:inline-flex; align-items:center; justify-content:center; text-align:center; min-height:56px; font-family:'Poppins',sans-serif; font-size:12px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; text-decoration:none; padding:18px 44px; transition:transform 0.3s, background 0.3s, color 0.3s; cursor:pointer; }
 .gw .btn-gold { background:var(--gold); color:var(--brand-surface); }
 .gw .btn-gold:hover { background:var(--gold-l); transform:translateY(-2px); }
-.gw .btn-dark { background:var(--ink); color:var(--cream); }
+.gw .btn-dark { background:var(--ink); color:var(--brand-surface); }
 .gw .btn-dark:hover { background:var(--ink3); transform:translateY(-2px); }
 
 .gw .hero { min-height:100vh; min-height:100svh; display:flex; flex-direction:column; justify-content:flex-end; padding:0 52px 96px; position:relative; overflow:hidden; background:var(--ink); }
@@ -122,7 +122,8 @@ const CSS = `
 
 .gw .notbox { border-left:3px solid var(--gold); background:var(--ink2); padding:40px 44px; margin:56px 0; }
 .gw .notbox ul { list-style:none; display:flex; flex-direction:column; gap:12px; }
-.gw .notbox li { font-size:15px; color:var(--body); text-decoration:line-through; text-decoration-color:color-mix(in oklab, var(--gold) 70%, transparent); }
+.gw .notbox li { font-size:15px; color:var(--brand-surface); text-decoration:line-through; text-decoration-color:color-mix(in oklab, var(--gold) 70%, transparent); }
+.gw .light .notbox p { color:var(--brand-surface); }
 .gw .statement { font-family:'Poppins',sans-serif; font-weight:500; font-style:normal; font-weight:600; font-size:clamp(26px,3.4vw,46px); line-height:1.25; color:var(--cream); }
 .gw .statement em { font-style:normal; color:var(--gold-l); }
 .gw .light .statement { color:var(--ink); } .gw .light .statement em { color:var(--bronze); }
@@ -163,7 +164,7 @@ const CSS = `
 .gw .ba-col ul { list-style:none; display:flex; flex-direction:column; }
 .gw .ba-col li { padding:16px 0; font-size:clamp(15px,1.5vw,17px); line-height:1.55; border-bottom:1px solid var(--line-d); }
 .gw .ba-before li { color:color-mix(in oklab, var(--ink) 70%, transparent); }
-.gw .ba-after li { color:var(--cream); font-weight:400; border-color:var(--line); }
+.gw .ba-after li { color:var(--brand-surface); font-weight:400; border-color:var(--line); }
 .gw .ba-col li:last-child { border-bottom:none; }
 
 .gw .quotes { display:grid; grid-template-columns:1fr 1fr; gap:2px; background:var(--line); margin-top:56px; }
