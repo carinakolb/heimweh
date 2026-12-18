@@ -81,7 +81,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "GEGENWIND - Steig auf, statt dich kleinmachen zu lassen" },
       { name: "description", content: "Für Frauen, die ihren eigenen Weg gehen wollen und dafür Gegenwind bekommen. 1:1 Begleitung mit Carina Kolb." },
-      { name: "author", content: "Souverän Sein" },
+      { name: "author", content: "Carina Kolb" },
       { property: "og:title", content: "GEGENWIND - Steig auf, statt dich kleinmachen zu lassen" },
       { property: "og:description", content: "Für Frauen, die ihren eigenen Weg gehen wollen und dafür Gegenwind bekommen. 1:1 Begleitung mit Carina Kolb." },
       { property: "og:type", content: "website" },

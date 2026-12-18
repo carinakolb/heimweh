@@ -4,13 +4,15 @@ import { useEffect } from "react";
 export const Route = createFileRoute("/buchen")({
   head: () => ({
     meta: [
-      { title: "Vibecall buchen - GEGENWIND | Souverän Sein" },
+      { title: "Vibecall buchen - GEGENWIND | Carina Kolb" },
       {
         name: "description",
         content:
           "Buche deinen kostenfreien Vibecall mit Carina. Ein 30-minütiges Kennenlernen, um zu spüren, ob GEGENWIND dein Weg ist.",
       },
-      { property: "og:title", content: "Vibecall buchen - GEGENWIND" },
+      { property: "og:title", content: "Vibecall buchen - GEGENWIND | Carina Kolb" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       {
         property: "og:description",
         content: "Kostenfreies 30-Minuten Kennenlerngespräch mit Carina.",

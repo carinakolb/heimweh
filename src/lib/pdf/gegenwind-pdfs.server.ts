@@ -134,7 +134,7 @@ export async function generateRahmenvertragPdf(name: string): Promise<Uint8Array
   const sections: Array<[string, string]> = [
     [
       "Unsere Zusammenarbeit",
-      "Umfang, Ablauf und Termine richten sich nach dem Angebot, das du gebucht hast. Vor unserem Start klaeren wir gemeinsam, was du brauchst und wie unsere Zusammenarbeit aussieht.",
+      "GEGENWIND umfasst 3 Monate persönliche Begleitung: 3 Embodiment-Sessions vor Ort, jeden Monat eine; 3 Coaching-Calls à 45 Minuten und ein Workbook. Das gesamte Programm kostet CHF 2'000. Die Termine vereinbaren wir gemeinsam.",
     ],
     [
       "Terminabsagen",
@@ -213,7 +213,7 @@ export async function generateRahmenvertragPdf(name: string): Promise<Uint8Array
   drawSignatureRow("Unterschrift:");
   drawSignatureRow("Name:", name || undefined);
 
-  drawFooter(page, fonts, "@souveraen.sein  .  Souveraen sein, Eichstutz 12, 8634 Hombrechtikon");
+  drawFooter(page, fonts, "@souveraen.sein  .  Carina Kolb, Eichstutz 12, 8634 Hombrechtikon");
 
   return doc.save();
 }
@@ -243,7 +243,7 @@ export async function generateRechnungPdf(input: InvoiceInput): Promise<Uint8Arr
 
   const page = doc.addPage([A4_W, A4_H]);
   paintCreamBackground(page);
-  drawHeader(page, fonts, "SOUVERAEN SEIN", "by Carina Kolb");
+  drawHeader(page, fonts, "CARINA KOLB", "GEGENWIND");
 
   const marginX = 22 * MM;
   const contentW = A4_W - marginX * 2;
@@ -355,7 +355,7 @@ export async function generateRechnungPdf(input: InvoiceInput): Promise<Uint8Arr
   drawFooterHead("Bankverbindung", A4_W / 2 - 60);
   drawFooterHead("Kontakt", A4_W - marginX - 90);
 
-  drawFooterLine("Souveraen sein", marginX, 14);
+  drawFooterLine("GEGENWIND", marginX, 14);
   drawFooterLine("Eichstutz 12", marginX, 27);
   drawFooterLine("8634 Hombrechtikon", marginX, 40);
 

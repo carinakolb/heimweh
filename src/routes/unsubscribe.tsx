@@ -4,8 +4,13 @@ import { useEffect, useState } from 'react'
 export const Route = createFileRoute('/unsubscribe')({
   head: () => ({
     meta: [
-      { title: 'Abmelden - Souveraen Sein' },
+      { title: 'Abmelden - Carina Kolb' },
       { name: 'robots', content: 'noindex, nofollow' },
+      { name: 'description', content: 'Verwalte deine E-Mail-Abmeldung bei Carina Kolb.' },
+      { property: 'og:title', content: 'Abmelden | Carina Kolb' },
+      { property: 'og:description', content: 'Verwalte deine E-Mail-Abmeldung bei Carina Kolb.' },
+      { property: 'og:type', content: 'website' },
+      { name: 'twitter:card', content: 'summary' },
     ],
   }),
   validateSearch: (search: Record<string, unknown>) => ({
@@ -86,7 +91,7 @@ function UnsubscribePage() {
             marginBottom: 20,
           }}
         >
-          Souveraen Sein
+          Carina Kolb
         </p>
         {state.kind === 'loading' && <p>Einen Moment bitte...</p>}
         {state.kind === 'valid' && (

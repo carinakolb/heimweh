@@ -57,6 +57,13 @@ const Email = ({
               Rahmenvertrag in Ruhe durch und bringe ihn unterschrieben zur ersten Session mit.
             </Text>
 
+            <Heading as="h3" style={h3}>DEINE 3 MONATE GEGENWIND</Heading>
+            <Text style={paragraph}>
+              Dich erwarten 3 Embodiment-Sessions vor Ort, jeden Monat eine;
+              3 Coaching-Calls à 45 Minuten und dein Workbook.
+              Das gesamte Programm kostet CHF 2’000. Deinen tatsächlich bezahlten Betrag findest du unten und auf deiner Rechnung.
+            </Text>
+
             <Hr style={hr} />
 
             <Heading as="h3" style={h3}>
@@ -125,7 +132,7 @@ const Email = ({
 
           <Section style={footer}>
             <Text style={footerText}>
-              Souveraen sein . Eichstutz 12 . 8634 Hombrechtikon
+              Carina Kolb . Eichstutz 12 . 8634 Hombrechtikon
               <br />
               <Link href="https://souveraensein.ch" style={footerLink}>
                 souveraensein.ch

@@ -20,7 +20,7 @@ const IG_URL = "https://instagram.com/souveraen.sein";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "GEGENWIND - Steig auf, statt dich kleinmachen zu lassen | Souverän Sein" },
+      { title: "GEGENWIND - Steig auf, statt dich kleinmachen zu lassen | Carina Kolb" },
       {
         name: "description",
         content:
@@ -356,7 +356,7 @@ const FAQ: Array<[string, string]> = [
   ["Was passiert in einer Session?", "Wir arbeiten mit deinem Körper, deinen Emotionen und deiner Stimme. Genau mit den Momenten, in denen du dich sonst zurückhältst. Es ist kein reines Gespräch, sondern ein gehaltener Prozess."],
   ["Muss ich schon Erfahrung mit Körperarbeit haben?", "Nein. Du wirst achtsam begleitet. Du musst nichts richtig machen und nichts leisten."],
   ["Ist GEGENWIND Therapie?", "Nein. GEGENWIND ersetzt keine Psychotherapie. Es ist eine körperorientierte Begleitung für Selbstvertrauen, Standhaftigkeit und eine eigene Stimme."],
-  ["Wie erfahre ich mehr über Inhalt und Konditionen?", "Im Vibecall besprechen wir dein Anliegen und welche Begleitung dazu passt. Du bekommst alle Informationen transparent, bevor du dich entscheidest."],
+  ["Was ist in GEGENWIND enthalten?", "Drei Monate persönliche 1:1 Begleitung: drei Embodiment-Sessions vor Ort, jeden Monat eine; drei Coaching-Calls à 45 Minuten und ein Workbook. Das gesamte Programm kostet CHF 2’000. Im kostenfreien Vibecall klären wir, ob es zu dir und deinem Anliegen passt."],
   ["Wo findet es statt?", "In Zürich, Pfingstweidstrasse 31. Die Sessions finden live und in Präsenz statt."],
 ];
 
@@ -479,7 +479,7 @@ function Index() {
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
 
       <nav>
-        <Link to="/" className="nav-logo">Souverän Sein</Link>
+        <Link to="/" className="nav-logo">Carina Kolb</Link>
         <Link to="/buchen" className="nav-cta">Buche einen Vibecall</Link>
       </nav>
 
@@ -769,15 +769,41 @@ function Index() {
         <div className="wrap">
           <span className="label reveal">Das Angebot</span>
           <h2 className="h-xl reveal d1">Gegenwind.<br /><em>Meine 1:1 Begleitung für dich.</em></h2>
-          <p className="lead narrow reveal d2">Ein sicherer Raum, in dem du üben darfst, was du dich draussen noch nicht traust. Bis du es draussen tust.</p>
+          <p className="lead narrow reveal d2">Drei Monate für deinen eigenen Weg. Nicht noch mehr Meinungen darüber, was du tun solltest. Sondern Raum, um dich selbst zu spüren, deine Werte ernst zu nehmen und für deine Entscheidungen einzustehen.</p>
 
           <div className="offer-box reveal">
-            <span className="label">Dein erster Schritt</span>
-            <p className="offer-t">Wir schauen gemeinsam, was du jetzt brauchst.</p>
-            <p className="offer-b" style={{ marginTop: 12, fontSize: 16, lineHeight: 1.75 }}>
-              Im kostenfreien Vibecall sprechen wir über dein Anliegen und welche Begleitung dazu passt. Du bekommst alle Informationen zu Inhalt, Ablauf und Konditionen, bevor du dich entscheidest.
-            </p>
-            <Link to="/buchen" className="btn btn-gold" style={{ marginTop: 32 }}>Ich will meinen Weg gehen.</Link>
+            <span className="label">3 Monate. Persönlich. Für dich.</span>
+            <div className="offer-item">
+              <span className="offer-n">01</span>
+              <div>
+                <h3 className="offer-t">3 EMBODIMENT-SESSIONS VOR ORT</h3>
+                <p className="offer-b">Jeden Monat eine Session mit mir. Wir arbeiten mit deinem Körper und deinen Emotionen, dort, wo du dich zurückhältst, obwohl du eigentlich etwas anderes willst. Du darfst üben, Raum einzunehmen und bei dir zu bleiben.</p>
+              </div>
+            </div>
+            <div className="offer-item">
+              <span className="offer-n">02</span>
+              <div>
+                <h3 className="offer-t">3 COACHING-CALLS À 45 MINUTEN</h3>
+                <p className="offer-b">Raum für deine konkreten Situationen: das Gespräch mit deiner Familie, die Grenze in deiner Beziehung, die Entscheidung im Beruf. Wir schauen auf deine Werte und darauf, wie dein nächster eigener Schritt aussehen kann.</p>
+              </div>
+            </div>
+            <div className="offer-item">
+              <span className="offer-n">03</span>
+              <div>
+                <h3 className="offer-t">DEIN WORKBOOK</h3>
+                <p className="offer-b">Dein persönlicher Begleiter zum Reflektieren und Festhalten. Damit du deine Erkenntnisse nicht nur im Gespräch spürst, sondern sie auch in deinen Alltag mitnimmst.</p>
+              </div>
+            </div>
+          </div>
+          <div className="why reveal">
+            <p className="offer-t">DU MUSST DICH NICHT GEGEN ALLE STELLEN. DU DARFST DICH FÜR DICH ENTSCHEIDEN.</p>
+            <p className="offer-b">Körperarbeit, Coaching und Reflexion greifen ineinander. Für mehr Vertrauen in dich und einen Weg, der zu deinen Werten passt, auch wenn nicht alle mitgehen.</p>
+          </div>
+          <div className="price reveal">
+            <p className="price-amount">CHF 2’000</p>
+            <p className="price-note">Für das gesamte Programm über 3 Monate.<br />3 Embodiment-Sessions vor Ort · 3 Coaching-Calls à 45 Minuten · 1 Workbook</p>
+            <p className="offer-b" style={{ marginBottom: 24 }}>Im kostenfreien Vibecall schauen wir gemeinsam, ob GEGENWIND zu dir passt. Du entscheidest in Ruhe.</p>
+            <Link to="/buchen" className="btn btn-gold">Ich will meinen Weg gehen.</Link>
           </div>
         </div>
       </section>
@@ -841,7 +867,7 @@ function Index() {
             <Link to="/buchen" className="btn btn-gold">Ich steige auf.</Link>
           </div>
           <p className="final-details reveal">
-            Persönliche 1:1 Begleitung mit Carina Kolb<br />
+            3 Monate persönliche 1:1 Begleitung mit Carina Kolb · CHF 2’000<br />
             Dein erster Schritt: ein kostenfreier Vibecall
           </p>
         </div>
@@ -853,7 +879,7 @@ function Index() {
           <a href="tel:+41796126415">079 612 64 15</a>
           <span>Zürich, Pfingstweidstrasse 31</span>
         </div>
-        <p className="footer-copy">© 2026 Souverän Sein · Carina · Zürich</p>
+        <p className="footer-copy">© 2026 Carina Kolb · Zürich</p>
       </footer>
     </div>
   );

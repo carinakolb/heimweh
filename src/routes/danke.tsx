@@ -6,7 +6,7 @@ import { parseInvoiceAmount } from "@/lib/invoice-amount";
 export const Route = createFileRoute("/danke")({
   head: () => ({
     meta: [
-      { title: "Willkommen bei GEGENWIND | Souverän Sein" },
+      { title: "Willkommen bei GEGENWIND | Carina Kolb" },
       { name: "description", content: "Dein erster Schritt ist gemacht. Rahmenvertrag und Rechnung zu deiner GEGENWIND Begleitung." },
       { name: "robots", content: "noindex, nofollow" },
       { property: "og:title", content: "Willkommen bei GEGENWIND" },
@@ -106,7 +106,7 @@ function generateRahmenvertrag(name: string) {
   const sections: Array<[string, string]> = [
     [
       "Unsere Zusammenarbeit",
-      "Umfang, Ablauf und Termine richten sich nach dem Angebot, das du gebucht hast. Vor unserem Start klären wir gemeinsam, was du brauchst und wie unsere Zusammenarbeit aussieht.",
+      "GEGENWIND umfasst 3 Monate persönliche Begleitung: 3 Embodiment-Sessions vor Ort, jeden Monat eine; 3 Coaching-Calls à 45 Minuten und ein Workbook. Das gesamte Programm kostet CHF 2’000. Die Termine vereinbaren wir gemeinsam.",
     ],
     [
       "Terminabsagen",
@@ -187,7 +187,7 @@ function generateRechnung(name: string, orderId: string, amountCHF?: number) {
   const contentW = w - marginX * 2;
 
   setCreamBackground(doc);
-  gegenwindHeader(doc, "SOUVERÄN SEIN", "by Carina Kolb");
+  gegenwindHeader(doc, "CARINA KOLB", "GEGENWIND");
 
   let y = 78;
 
@@ -293,7 +293,7 @@ function generateRechnung(name: string, orderId: string, amountCHF?: number) {
   doc.setFont("times", "normal");
   doc.setFontSize(9.5);
   doc.setTextColor(248, 243, 232);
-  doc.text("Souverän sein", marginX, fy + 6);
+  doc.text("GEGENWIND", marginX, fy + 6);
   doc.text("Eichstutz 12", marginX, fy + 11);
   doc.text("8634 Hombrechtikon", marginX, fy + 16);
 
