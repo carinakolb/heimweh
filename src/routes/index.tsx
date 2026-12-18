@@ -17,6 +17,7 @@ const video2 = video2Asset.url;
 const video3 = video3Asset.url;
 const IG_URL = "https://instagram.com/carinakolb_";
 const EMAIL = "hallo@carinakolb.ch";
+const STRIPE_PAYMENT_URL = "https://buy.stripe.com/8x24gA6r950p7Vh7QYcwg00";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -823,8 +824,10 @@ function Index() {
           <div className="price reveal">
             <p className="price-amount">CHF 2’000</p>
             <p className="price-note">Für das gesamte Programm über 3 Monate.<br />3 Embodiment-Sessions vor Ort · 3 Coaching-Calls à 45 Minuten · 1 Workbook</p>
-            <p className="offer-b" style={{ marginBottom: 24 }}>Im kostenfreien Vibecall schauen wir gemeinsam, ob GEGENWIND zu dir passt. Du entscheidest in Ruhe.</p>
-            <Link to="/buchen" className="btn btn-gold">Ich will meinen Weg gehen.</Link>
+            <p className="offer-b" style={{ marginBottom: 24 }}>Bereit für deinen eigenen Weg? Buche GEGENWIND direkt und bezahle über Stripe.</p>
+            <a href={STRIPE_PAYMENT_URL} className="btn btn-gold">GEGENWIND jetzt buchen</a>
+            <p className="offer-b" style={{ marginTop: 24 }}>Noch nicht sicher? Im kostenfreien Vibecall schauen wir gemeinsam, ob GEGENWIND zu dir passt.</p>
+            <Link to="/buchen" className="btn btn-dark" style={{ marginTop: 16 }}>Buche einen kostenfreien Vibecall</Link>
           </div>
         </div>
       </section>
