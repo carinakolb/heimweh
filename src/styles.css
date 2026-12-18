@@ -74,36 +74,45 @@
 
 :root {
   --radius: 0;
-  /* GEGENWIND - very deep brown, candle-lit warmth */
-  --background: oklch(0.115 0.018 50);
-  --foreground: oklch(0.94 0.022 80);
-  --card: oklch(0.155 0.022 52);
-  --card-foreground: oklch(0.94 0.022 80);
-  --popover: oklch(0.155 0.022 52);
-  --popover-foreground: oklch(0.94 0.022 80);
-  --primary: oklch(0.76 0.11 78);
-  --primary-foreground: oklch(0.115 0.018 50);
-  --secondary: oklch(0.21 0.03 55);
-  --secondary-foreground: oklch(0.94 0.022 80);
-  --muted: oklch(0.155 0.022 52);
-  --muted-foreground: oklch(0.94 0.022 80 / 0.5);
-  --accent: oklch(0.83 0.1 82);
-  --accent-foreground: oklch(0.115 0.018 50);
+  /* Carina Kolb: forest green, statement orange and warm beige */
+  --brand-forest: oklch(0.23 0.045 165);
+  --brand-forest-mid: oklch(0.28 0.045 165);
+  --brand-forest-soft: oklch(0.34 0.045 165);
+  --brand-orange: oklch(0.72 0.18 43);
+  --brand-orange-light: oklch(0.79 0.14 43);
+  --brand-orange-deep: oklch(0.49 0.15 40);
+  --brand-beige: oklch(0.93 0.025 75);
+  --brand-paper: oklch(0.88 0.03 75);
+  --brand-surface: oklch(0.98 0.01 75);
+  --background: var(--brand-forest);
+  --foreground: var(--brand-beige);
+  --card: var(--brand-forest-mid);
+  --card-foreground: var(--brand-beige);
+  --popover: var(--brand-forest-mid);
+  --popover-foreground: var(--brand-beige);
+  --primary: var(--brand-orange);
+  --primary-foreground: var(--brand-forest);
+  --secondary: var(--brand-forest-soft);
+  --secondary-foreground: var(--brand-beige);
+  --muted: var(--brand-forest-mid);
+  --muted-foreground: color-mix(in oklab, var(--brand-beige) 65%, transparent);
+  --accent: var(--brand-orange-light);
+  --accent-foreground: var(--brand-forest);
   --destructive: oklch(0.5 0.16 30);
   --destructive-foreground: oklch(0.955 0.018 85);
   --border: oklch(0.955 0.018 85 / 0.08);
   --input: oklch(0.955 0.018 85 / 0.12);
-  --ring: oklch(0.78 0.1 80);
+  --ring: var(--brand-orange);
 
-  --brown-deep: oklch(0.115 0.018 50);
-  --brown-mid: oklch(0.17 0.024 52);
-  --brown-warm: oklch(0.23 0.032 55);
-  --brown-accent: oklch(0.34 0.045 55);
-  --gold: oklch(0.76 0.11 78);
-  --gold-light: oklch(0.85 0.1 82);
-  --cream: oklch(0.94 0.022 80);
-  --text-body: oklch(0.94 0.022 80 / 0.78);
-  --text-muted: oklch(0.94 0.022 80 / 0.5);
+  --brown-deep: var(--brand-forest);
+  --brown-mid: var(--brand-forest-mid);
+  --brown-warm: var(--brand-forest-soft);
+  --brown-accent: var(--brand-forest-soft);
+  --gold: var(--brand-orange);
+  --gold-light: var(--brand-orange-light);
+  --cream: var(--brand-beige);
+  --text-body: color-mix(in oklab, var(--brand-beige) 84%, transparent);
+  --text-muted: color-mix(in oklab, var(--brand-beige) 65%, transparent);
 
   --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
   --font-body: "Poppins", ui-sans-serif, system-ui, sans-serif;

@@ -75,8 +75,8 @@ function UnsubscribePage() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: '#f8f3e8',
-        color: '#281c12',
+        background: 'var(--brand-beige)',
+        color: 'var(--brand-forest)',
         fontFamily: "'Poppins', Arial, sans-serif",
         padding: '2rem',
       }}
@@ -86,7 +86,7 @@ function UnsubscribePage() {
           style={{
             letterSpacing: '0.4em',
             fontSize: 11,
-            color: '#c49e5c',
+            color: 'var(--brand-orange-deep)',
             textTransform: 'uppercase',
             marginBottom: 20,
           }}
@@ -105,10 +105,10 @@ function UnsubscribePage() {
             <button
               onClick={confirm}
               style={{
-                background: '#1c120a',
-                color: '#f8f3e8',
+                background: 'var(--brand-forest)',
+                color: 'var(--brand-beige)',
                 padding: '14px 28px',
-                border: '1px solid #c49e5c',
+                border: '1px solid var(--brand-orange-deep)',
                 letterSpacing: '0.2em',
                 fontSize: 13,
                 textTransform: 'uppercase',
@@ -135,7 +135,7 @@ function UnsubscribePage() {
           </p>
         )}
         {state.kind === 'error' && (
-          <p style={{ lineHeight: 1.6, color: '#8b2e2e' }}>
+          <p style={{ lineHeight: 1.6, color: 'var(--destructive)' }}>
             {state.message}. Bitte spaeter noch einmal versuchen.
           </p>
         )}

@@ -31,9 +31,9 @@ export const Route = createFileRoute("/buchen")({
 const CSS = `
   .bk *, .bk *::before, .bk *::after { box-sizing: border-box; }
   .bk {
-    background: #f5f0e8;
+    background: var(--brand-beige);
     min-height: 100vh;
-    color: #1a1008;
+    color: var(--brand-forest);
     font-family: "Poppins", system-ui, sans-serif;
     font-weight: 300;
     padding: 40px 24px 80px;
@@ -41,34 +41,34 @@ const CSS = `
   .bk-wrap { max-width: 1100px; margin: 0 auto; }
   .bk-back {
     display: inline-flex; align-items: center; gap: 8px;
-    color: rgba(26,16,8,0.55); text-decoration: none;
+    color: color-mix(in oklab, var(--brand-forest) 65%, transparent); text-decoration: none;
     font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase;
     margin-bottom: 32px; transition: color .25s ease;
   }
-  .bk-back:hover { color: #1a1008; }
+  .bk-back:hover { color: var(--brand-forest); }
   .bk-label {
     font-size: 11px; letter-spacing: 0.4em; text-transform: uppercase;
-    color: #c9a96e; margin-bottom: 18px; text-align: center;
+    color: var(--brand-orange-deep); margin-bottom: 18px; text-align: center;
   }
   .bk-title {
     font-family: "Cormorant Garamond", serif;
     font-size: clamp(40px, 7vw, 72px);
     font-weight: 300; line-height: 1.05;
-    text-align: center; color: #1a1008;
+    text-align: center; color: var(--brand-forest);
     margin-bottom: 18px;
   }
-  .bk-title em { font-style: italic; color: #c9a96e; }
+  .bk-title em { font-style: italic; color: var(--brand-orange-deep); }
   .bk-sub {
     text-align: center;
     max-width: 620px; margin: 0 auto 48px;
     font-size: 16px; line-height: 1.7;
-    color: rgba(26,16,8,0.7);
+    color: color-mix(in oklab, var(--brand-forest) 80%, transparent);
   }
   .bk-frame {
-    background: #ffffff;
+    background: var(--brand-surface);
     border-radius: 14px;
     overflow: hidden;
-    box-shadow: 0 20px 60px rgba(26,16,8,0.12), 0 0 0 1px rgba(201,169,110,0.25);
+    box-shadow: 0 20px 60px color-mix(in oklab, var(--brand-forest) 12%, transparent), 0 0 0 1px color-mix(in oklab, var(--brand-orange) 25%, transparent);
   }
   .bk-cal { width: 100%; height: 1100px; min-height: 1100px; border: 0; display: block; }
   @media (max-width: 720px) {
