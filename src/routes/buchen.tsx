@@ -67,6 +67,7 @@ const CSS = `
   }
   .bk-frame {
     position: relative;
+    max-width: 720px; margin: 0 auto;
     background: var(--brand-surface);
     border-radius: 14px;
     overflow: hidden;
@@ -77,7 +78,7 @@ const CSS = `
     text-align: center; font-size: 15px; font-weight: 400;
     color: color-mix(in oklab, var(--brand-forest) 70%, transparent);
   }
-  .bk-cal { position: relative; width: 100%; height: 760px; border: 0; display: block; }
+  .bk-cal { position: relative; width: 100%; height: 760px; min-height: 620px; border: 0; display: block; }
   .bk-alt { margin-top: 28px; text-align: center; }
   .bk-alt p { font-size: 15px; line-height: 1.6; font-weight: 400; margin: 0 0 14px; }
   .bk-btn {
@@ -103,7 +104,7 @@ const CSS = `
 const CALENDLY_URL = "https://calendly.com/carina-kolb/vibe-call";
 // Der Kalender wird direkt eingebettet und braucht kein zusätzliches Skript,
 // damit er auch mit Werbeblockern und in App-Browsern lädt.
-const CALENDLY_EMBED_URL = `${CALENDLY_URL}?embed_domain=carinakolb.ch&embed_type=Inline&hide_gdpr_banner=1&background_color=ffffff&text_color=1f3a2e&primary_color=e4572e`;
+const CALENDLY_EMBED_URL = `${CALENDLY_URL}?embed_domain=carinakolb.ch&embed_type=Inline&hide_event_type_details=1&hide_gdpr_banner=1&background_color=ffffff&text_color=1f3a2e&primary_color=e4572e`;
 
 function BuchenPage() {
   const [height, setHeight] = useState<number | null>(null);
@@ -117,7 +118,8 @@ function BuchenPage() {
       const data = e.data as { event?: unknown; payload?: { height?: unknown } } | null;
       if (!data || data.event !== "calendly.page_height") return;
       const px = Number.parseFloat(String(data.payload?.height ?? ""));
-      if (Number.isFinite(px) && px > 0) setHeight(Math.max(Math.ceil(px), 560));
+      // Sehr kleine Zwischenwerte beim Laden ignorieren, sonst bleibt nur ein schmaler Streifen sichtbar.
+      if (Number.isFinite(px) && px >= 400) setHeight(Math.ceil(px));
     };
     window.addEventListener("message", onMessage);
     // Falls der Kalender schon vor diesem Code fertig war, blenden wir den Ladehinweis trotzdem aus.
