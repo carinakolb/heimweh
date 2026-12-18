@@ -31,16 +31,16 @@ const Email = ({
   calendlyUrl,
   amountCHF,
 }: Props) => {
-  const greeting = firstName ? `Schoen, dass du da bist, ${firstName}.` : 'Schoen, dass du da bist.'
+  const greeting = firstName ? `Schön, dass du da bist, ${firstName}.` : 'Schön, dass du da bist.'
   return (
     <Html lang="de" dir="ltr">
       <Head />
-      <Preview>Willkommen bei HEIMWEH. Dein Weg zurueck zu dir beginnt jetzt.</Preview>
+      <Preview>Willkommen bei GEGENWIND. Dein erster Schritt ist gemacht.</Preview>
       <Body style={main}>
         <Container style={container}>
           <Section style={headerBand}>
-            <Text style={eyebrow}>HEIMWEH</Text>
-            <Heading style={h1}>DER WEG ZURUECK ZU DIR</Heading>
+            <Text style={eyebrow}>GEGENWIND</Text>
+            <Heading style={h1}>STEIG AUF. STEH ZU DIR.</Heading>
             <Text style={headerSub}>by Carina Kolb</Text>
           </Section>
 
@@ -80,7 +80,7 @@ const Email = ({
             ) : null}
 
             <Text style={muted}>
-              Die Links sind 30 Tage gueltig. Speichere die PDFs am besten gleich bei dir ab.
+              Die Links sind 30 Tage gültig. Speichere die PDFs am besten gleich bei dir ab.
             </Text>
 
             <Hr style={hr} />
@@ -89,7 +89,7 @@ const Email = ({
               NAECHSTER SCHRITT: DEIN VIBECALL
             </Heading>
             <Text style={paragraph}>
-              Damit wir starten koennen, buche dir jetzt deinen persoenlichen Vibecall mit mir.
+              Damit wir starten können, buche dir jetzt deinen persönlichen Vibecall mit mir.
               Wir schauen gemeinsam, wo du stehst und wie unser Weg aussieht.
             </Text>
             <Section style={{ marginTop: '16px' }}>
@@ -106,7 +106,7 @@ const Email = ({
             <Text style={paragraph}>
               Bestellnummer: <strong>{orderId ?? '-'}</strong>
               <br />
-              Betrag: <strong>CHF {(amountCHF ?? 1100).toFixed(2)}</strong> (bezahlt via ThriveCart)
+              Betrag: <strong>{typeof amountCHF === 'number' ? `CHF ${amountCHF.toFixed(2)}` : 'Gemäss Bestellbestätigung'}</strong> (bezahlt via ThriveCart)
             </Text>
 
             <Hr style={hr} />
@@ -290,14 +290,13 @@ const footerLink: React.CSSProperties = {
 
 export const template = {
   component: Email,
-  subject: 'Willkommen bei HEIMWEH, dein Weg beginnt',
-  displayName: 'HEIMWEH Willkommen',
+  subject: 'Willkommen bei GEGENWIND, dein erster Schritt ist gemacht',
+  displayName: 'GEGENWIND Willkommen',
   previewData: {
     firstName: 'Carina',
     orderId: 'TC-12345',
     contractUrl: 'https://example.com/rahmenvertrag.pdf',
     invoiceUrl: 'https://example.com/rechnung.pdf',
     calendlyUrl: 'https://calendly.com/carina-kolb/vibe-call',
-    amountCHF: 1100,
   },
 } satisfies TemplateEntry

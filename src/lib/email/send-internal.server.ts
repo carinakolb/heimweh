@@ -3,7 +3,7 @@ import { render } from 'react-email'
 import { createClient } from '@supabase/supabase-js'
 import { TEMPLATES } from '@/lib/email-templates/registry'
 
-const SITE_NAME = 'heimweh'
+const SITE_NAME = 'GEGENWIND'
 const SENDER_DOMAIN = 'notify.souveraensein.ch'
 const FROM_DOMAIN = 'notify.souveraensein.ch'
 

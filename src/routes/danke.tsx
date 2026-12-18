@@ -1,24 +1,30 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { jsPDF } from "jspdf";
+import { parseInvoiceAmount } from "@/lib/invoice-amount";
 
 export const Route = createFileRoute("/danke")({
   head: () => ({
     meta: [
-      { title: "Willkommen zuhause — Heimweh" },
-      { name: "description", content: "Dein Weg beginnt. Rahmenvertrag und Rechnung zum Download." },
+      { title: "Willkommen bei GEGENWIND | Souverän Sein" },
+      { name: "description", content: "Dein erster Schritt ist gemacht. Rahmenvertrag und Rechnung zu deiner GEGENWIND Begleitung." },
       { name: "robots", content: "noindex, nofollow" },
+      { property: "og:title", content: "Willkommen bei GEGENWIND" },
+      { property: "og:description", content: "Dein erster Schritt ist gemacht. Hier findest du deine Dokumente und die nächsten Schritte." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   validateSearch: (search: Record<string, unknown>) => ({
     name: typeof search.name === "string" ? search.name : "",
     email: typeof search.email === "string" ? search.email : "",
     order: typeof search.order === "string" ? search.order : "",
+    amount: parseInvoiceAmount(search["amount"]),
   }),
   component: DankePage,
 });
 
-// ---------- Heimweh PDF Style Helpers ----------
+// ---------- Gegenwind PDF Style Helpers ----------
 const BROWN_DEEP: [number, number, number] = [28, 18, 10];
 const BROWN_MID: [number, number, number] = [54, 38, 24];
 const GOLD: [number, number, number] = [196, 158, 92];
@@ -27,7 +33,7 @@ const CREAM: [number, number, number] = [248, 243, 232];
 const TEXT_DARK: [number, number, number] = [40, 28, 18];
 const TEXT_MUTED: [number, number, number] = [110, 92, 72];
 
-function heimwehHeader(doc: jsPDF, title: string, subtitle?: string) {
+function gegenwindHeader(doc: jsPDF, title: string, subtitle?: string) {
   const w = doc.internal.pageSize.getWidth();
   // Deep brown header band
   doc.setFillColor(...BROWN_DEEP);
@@ -50,7 +56,7 @@ function heimwehHeader(doc: jsPDF, title: string, subtitle?: string) {
   }
 }
 
-function heimwehFooter(doc: jsPDF, line: string) {
+function gegenwindFooter(doc: jsPDF, line: string) {
   const w = doc.internal.pageSize.getWidth();
   const h = doc.internal.pageSize.getHeight();
   doc.setDrawColor(...GOLD);
@@ -77,12 +83,12 @@ function generateRahmenvertrag(name: string) {
   const contentW = w - marginX * 2;
 
   setCreamBackground(doc);
-  heimwehHeader(doc, "HEIMWEH", "Der Weg zurück zu dir");
+  gegenwindHeader(doc, "GEGENWIND", "Steig auf. Steh zu dir.");
 
   doc.setTextColor(...GOLD);
   doc.setFont("times", "italic");
   doc.setFontSize(11);
-  doc.text("Rahmenbedingungen — 1:1 Begleitung", w / 2, 50, { align: "center" });
+  doc.text("Rahmenbedingungen - GEGENWIND Begleitung", w / 2, 50, { align: "center" });
 
   let y = 72;
   doc.setFont("times", "italic");
@@ -99,20 +105,12 @@ function generateRahmenvertrag(name: string) {
 
   const sections: Array<[string, string]> = [
     [
-      "Die Sessions",
-      "Unsere 1:1 Sessions dauern zwischen 1.5 und 2.5 Stunden. Die genaue Dauer richtet sich nach deinem Prozess – nicht nach der Uhr. Wir arbeiten so tief wie es sich für dich gerade stimmig anfühlt.",
-    ],
-    [
-      "WhatsApp Begleitung",
-      "Zwischen den Sessions bin ich montags, mittwochs und freitags per WhatsApp für dich da. Du kannst mir 2–3 Nachrichten schicken – Gedanken, Fragen, was auch immer gerade hochkommt. Ich antworte dir mit einem kurzen Impuls oder Tipp. Die WhatsApp Begleitung ist als Unterstützung zwischen den Sessions gedacht, nicht als Krisenbegleitung.",
-    ],
-    [
-      "Embodiment-Aufnahmen",
-      "Du erhältst zwei persönliche Embodiment-Aufnahmen, die ich passend zu deinen Themen für dich erstelle. Sobald du sie anfragst, habe ich 2 Werktage Zeit um sie aufzunehmen und dir zuzuschicken. Die Aufnahmen gehören dir – du kannst sie so oft hören wie du möchtest.",
+      "Unsere Zusammenarbeit",
+      "Umfang, Ablauf und Termine richten sich nach dem Angebot, das du gebucht hast. Vor unserem Start klären wir gemeinsam, was du brauchst und wie unsere Zusammenarbeit aussieht.",
     ],
     [
       "Terminabsagen",
-      "Dein Termin ist für dich reserviert. Absagen sind bis 24 Stunden vor dem vereinbarten Termin kostenfrei möglich. Bei kurzfristigeren Absagen oder Nichterscheinen ohne Meldung wird der vollständige Sessionpreis verrechnet. Ich bitte dich das zu respektieren – so wie ich deinen Prozess respektiere.",
+      "Dein Termin ist für dich reserviert. Absagen sind bis 24 Stunden vor dem vereinbarten Termin kostenfrei möglich. Bei kurzfristigeren Absagen oder Nichterscheinen ohne Meldung wird der vollständige Sessionpreis verrechnet. Ich bitte dich das zu respektieren - so wie ich deinen Prozess respektiere.",
     ],
     [
       "Zahlung",
@@ -120,7 +118,7 @@ function generateRahmenvertrag(name: string) {
     ],
     [
       "Wichtiger Hinweis",
-      "Meine Begleitung ersetzt keine medizinische oder therapeutische Behandlung. Du gehst diesen Weg in voller Eigenverantwortung – und ich begleite dich dabei so ehrlich, tief und präsent wie ich kann.",
+      "Meine Begleitung ersetzt keine medizinische oder therapeutische Behandlung. Du gehst diesen Weg in voller Eigenverantwortung - und ich begleite dich dabei so ehrlich, tief und präsent wie ich kann.",
     ],
   ];
 
@@ -176,20 +174,20 @@ function generateRahmenvertrag(name: string) {
   doc.setDrawColor(...BROWN_MID);
   doc.line(marginX + 24, y + 1, marginX + 95, y + 1);
 
-  heimwehFooter(doc, "@souveraen.sein  ·  Pfingstweidstrasse 31, Zürich");
+  gegenwindFooter(doc, "@souveraen.sein  ·  Pfingstweidstrasse 31, Zürich");
 
-  doc.save(`Rahmenvertrag_Heimweh${name ? `_${name.replace(/\s+/g, "_")}` : ""}.pdf`);
+  doc.save(`Rahmenvertrag_Gegenwind${name ? `_${name.replace(/\s+/g, "_")}` : ""}.pdf`);
 }
 
 // ---------- Rechnung PDF ----------
-function generateRechnung(name: string, orderId: string) {
+function generateRechnung(name: string, orderId: string, amountCHF?: number) {
   const doc = new jsPDF({ unit: "mm", format: "a4" });
   const w = doc.internal.pageSize.getWidth();
   const marginX = 22;
   const contentW = w - marginX * 2;
 
   setCreamBackground(doc);
-  heimwehHeader(doc, "SOUVERÄN SEIN", "by Carina Kolb");
+  gegenwindHeader(doc, "SOUVERÄN SEIN", "by Carina Kolb");
 
   let y = 78;
 
@@ -205,6 +203,9 @@ function generateRechnung(name: string, orderId: string) {
   const today = new Date();
   const dateStr = today.toLocaleDateString("de-CH", { day: "2-digit", month: "2-digit", year: "numeric" });
   const invoiceNo = orderId || `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}${String(today.getDate()).padStart(2, "0")}-${String(Math.floor(Math.random() * 9000) + 1000)}`;
+  const hasAmount = typeof amountCHF === "number" && Number.isFinite(amountCHF) && amountCHF > 0;
+  const priceStr = hasAmount && typeof amountCHF === "number" ? `CHF ${amountCHF.toFixed(2)}` : "-";
+  const totalStr = hasAmount ? priceStr : "Gemäss Bestellung";
 
   doc.setTextColor(...TEXT_DARK);
   doc.setFontSize(11);
@@ -213,7 +214,7 @@ function generateRechnung(name: string, orderId: string) {
 
   y += 12;
 
-  // Table header — gold band
+  // Table header - gold band
   const rowH = 11;
   doc.setFillColor(...GOLD);
   doc.rect(marginX, y, contentW, rowH, "F");
@@ -240,10 +241,10 @@ function generateRechnung(name: string, orderId: string) {
   doc.setFontSize(10.5);
   doc.setTextColor(...TEXT_DARK);
   doc.text("1", colX.pos, y + 8);
-  doc.text("HEIMWEH BEGLEITUNG", colX.leistung, y + 8);
+  doc.text("GEGENWIND BEGLEITUNG", colX.leistung, y + 8);
   doc.text("1", colX.anzahl, y + 8);
-  doc.text("CHF 1100.00", colX.preis, y + 8);
-  doc.text("CHF 1100.00", colX.betrag, y + 8, { align: "right" });
+  doc.text(priceStr, colX.preis, y + 8);
+  doc.text(priceStr, colX.betrag, y + 8, { align: "right" });
 
   y += 16;
   doc.setDrawColor(...GOLD);
@@ -255,7 +256,7 @@ function generateRechnung(name: string, orderId: string) {
   doc.setFontSize(11);
   doc.setTextColor(...BROWN_DEEP);
   doc.text("GESAMTSUMME", marginX, y);
-  doc.text("CHF 1100.00", w - marginX, y, { align: "right" });
+  doc.text(totalStr, w - marginX, y, { align: "right" });
 
   y += 22;
 
@@ -272,7 +273,7 @@ function generateRechnung(name: string, orderId: string) {
   doc.setTextColor(...BROWN_MID);
   doc.text("Carina Kolb", marginX, y);
 
-  // Footer band — deep brown
+  // Footer band - deep brown
   const h = doc.internal.pageSize.getHeight();
   const footerH = 42;
   doc.setFillColor(...BROWN_DEEP);
@@ -302,12 +303,12 @@ function generateRechnung(name: string, orderId: string) {
   doc.text("079 612 64 15", w - marginX - 30, fy + 6);
   doc.text("@souveraen.sein", w - marginX - 30, fy + 11);
 
-  doc.save(`Rechnung_Heimweh_${invoiceNo}.pdf`);
+  doc.save(`Rechnung_Gegenwind_${invoiceNo}.pdf`);
 }
 
 // ---------- Page ----------
 function DankePage() {
-  const { name, order } = Route.useSearch();
+  const { name, order, amount } = Route.useSearch();
   const [downloaded, setDownloaded] = useState<{ vertrag: boolean; rechnung: boolean }>({
     vertrag: false,
     rechnung: false,
@@ -321,7 +322,7 @@ function DankePage() {
         {/* Header */}
         <div className="text-center animate-fade-up">
           <p className="text-xs uppercase tracking-[0.4em] text-[color:var(--gold)]">
-            Heimweh · Willkommen
+            Gegenwind · Willkommen
           </p>
           <h1 className="text-display mt-6 text-5xl md:text-7xl leading-[1.05] text-[color:var(--cream)]">
             {firstName ? (
@@ -344,10 +345,10 @@ function DankePage() {
             bei dir, um den ersten Termin zu vereinbaren.
           </p>
           <p className="mx-auto mt-4 max-w-xl text-sm text-[color:var(--text-muted)] italic">
-            Bis dahin – atme. Du bist auf dem Weg nach Hause.
+            Bis dahin - atme. Du hast den ersten Schritt gemacht. Jetzt geht es aufwärts.
           </p>
           <p className="mx-auto mt-6 max-w-xl text-sm text-[color:var(--text-muted)]">
-            Du erhaeltst gleich eine Mail von uns mit Rahmenvertrag und Rechnung.
+            Du erhältst gleich eine Mail von mir mit Rahmenvertrag und Rechnung.
           </p>
         </div>
 
@@ -364,10 +365,10 @@ function DankePage() {
           />
           <DownloadCard
             label="Rechnung"
-            description="Dein Beleg über die geleistete Zahlung – für deine Unterlagen."
+            description="Dein Beleg über die geleistete Zahlung - für deine Unterlagen."
             done={downloaded.rechnung}
             onClick={() => {
-              generateRechnung(name, order);
+              generateRechnung(name, order, amount);
               setDownloaded((d) => ({ ...d, rechnung: true }));
             }}
           />
@@ -381,7 +382,7 @@ function DankePage() {
           <ol className="mx-auto mt-10 max-w-xl space-y-6 text-[color:var(--text-body)] font-light">
             <Step n="01" text="Du bekommst gleich eine Bestätigungsmail mit deinem Zahlungsbeleg." />
             <Step n="02" text="Innert 48 Stunden melde ich mich persönlich bei dir für die Terminvereinbarung." />
-            <Step n="03" text="Wir starten unsere gemeinsame Zeit – in deinem Tempo, in deinem Prozess." />
+            <Step n="03" text="Wir starten unsere gemeinsame Zeit - in deinem Tempo, in deinem Prozess." />
           </ol>
         </div>
 

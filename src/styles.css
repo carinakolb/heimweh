@@ -74,7 +74,7 @@
 
 :root {
   --radius: 0;
-  /* HEIMWEH — very deep brown, candle-lit warmth */
+  /* GEGENWIND - very deep brown, candle-lit warmth */
   --background: oklch(0.115 0.018 50);
   --foreground: oklch(0.94 0.022 80);
   --card: oklch(0.155 0.022 52);

@@ -54,7 +54,7 @@ function pickAmount(p: Payload): number | undefined {
   if (raw === undefined || raw === null || raw === '') return undefined
   const n = typeof raw === 'number' ? raw : parseFloat(String(raw))
   if (!Number.isFinite(n)) return undefined
-  // ThriveCart sends amount in dollars/francs (e.g. 1100 or 1100.00), NOT cents.
+  // ThriveCart sends amount in dollars/francs (for example 900 or 900.00), NOT cents.
   return n
 }
 
@@ -134,8 +134,12 @@ export const Route = createFileRoute('/api/public/thrivecart-webhook')({
         }
 
         const { fullName, firstName } = pickName(payload)
-        const amount = pickAmount(payload) ?? 1100
-        const productName = payload.base_product_name || payload.product_name || 'HEIMWEH Begleitung'
+        const amount = pickAmount(payload)
+        if (amount === undefined) {
+          console.warn('thrivecart-webhook: missing order_amount')
+          return new Response('Missing order_amount', { status: 400 })
+        }
+        const productName = payload.base_product_name || payload.product_name || 'GEGENWIND Begleitung'
         const currency = (payload.currency || 'CHF').toUpperCase()
 
         const supabase = createClient(supabaseUrl, supabaseServiceKey)
@@ -155,7 +159,7 @@ export const Route = createFileRoute('/api/public/thrivecart-webhook')({
         let invoicePdf: Uint8Array
         try {
           const { generateRahmenvertragPdf, generateRechnungPdf } = await import(
-            '@/lib/pdf/heimweh-pdfs.server'
+            '@/lib/pdf/gegenwind-pdfs.server'
           )
           contractPdf = await generateRahmenvertragPdf(fullName)
           invoicePdf = await generateRechnungPdf({
@@ -170,8 +174,8 @@ export const Route = createFileRoute('/api/public/thrivecart-webhook')({
         }
 
         // Upload to private storage bucket
-        const contractPath = `${orderId}/Rahmenvertrag_Heimweh.pdf`
-        const invoicePath = `${orderId}/Rechnung_Heimweh_${orderId}.pdf`
+        const contractPath = `${orderId}/Rahmenvertrag_Gegenwind.pdf`
+        const invoicePath = `${orderId}/Rechnung_Gegenwind_${orderId}.pdf`
 
         const uploads = await Promise.all([
           supabase.storage
@@ -230,7 +234,7 @@ export const Route = createFileRoute('/api/public/thrivecart-webhook')({
             '@/lib/email/send-internal.server'
           )
           await sendTransactionalEmailInternal({
-            templateName: 'heimweh-welcome',
+            templateName: 'gegenwind-welcome',
             recipientEmail: email,
             idempotencyKey: `welcome-${orderId}`,
             templateData: {

@@ -98,7 +98,7 @@ export async function generateRahmenvertragPdf(name: string): Promise<Uint8Array
 
   let page = doc.addPage([A4_W, A4_H]);
   paintCreamBackground(page);
-  drawHeader(page, fonts, "HEIMWEH", "Der Weg zurueck zu dir");
+  drawHeader(page, fonts, "GEGENWIND", "Steig auf. Steh zu dir.");
 
   const marginX = 22 * MM;
   const contentW = A4_W - marginX * 2;
@@ -133,16 +133,8 @@ export async function generateRahmenvertragPdf(name: string): Promise<Uint8Array
 
   const sections: Array<[string, string]> = [
     [
-      "Die Sessions",
-      "Unsere 1:1 Sessions dauern zwischen 1.5 und 2.5 Stunden. Die genaue Dauer richtet sich nach deinem Prozess, nicht nach der Uhr. Wir arbeiten so tief wie es sich fuer dich gerade stimmig anfuehlt.",
-    ],
-    [
-      "WhatsApp Begleitung",
-      "Zwischen den Sessions bin ich montags, mittwochs und freitags per WhatsApp fuer dich da. Du kannst mir 2 bis 3 Nachrichten schicken, Gedanken, Fragen, was auch immer gerade hochkommt. Ich antworte dir mit einem kurzen Impuls oder Tipp. Die WhatsApp Begleitung ist als Unterstuetzung zwischen den Sessions gedacht, nicht als Krisenbegleitung.",
-    ],
-    [
-      "Embodiment Aufnahmen",
-      "Du erhaeltst zwei persoenliche Embodiment Aufnahmen, die ich passend zu deinen Themen fuer dich erstelle. Sobald du sie anfragst, habe ich 2 Werktage Zeit um sie aufzunehmen und dir zuzuschicken. Die Aufnahmen gehoeren dir, du kannst sie so oft hoeren wie du moechtest.",
+      "Unsere Zusammenarbeit",
+      "Umfang, Ablauf und Termine richten sich nach dem Angebot, das du gebucht hast. Vor unserem Start klaeren wir gemeinsam, was du brauchst und wie unsere Zusammenarbeit aussieht.",
     ],
     [
       "Terminabsagen",
@@ -230,15 +222,15 @@ export async function generateRahmenvertragPdf(name: string): Promise<Uint8Array
 export interface InvoiceInput {
   name: string;
   orderId: string;
-  amountCHF?: number; // e.g. 1100
-  productName?: string; // e.g. "HEIMWEH BEGLEITUNG"
+  amountCHF?: number; // actual amount paid in CHF
+  productName?: string; // e.g. "GEGENWIND BEGLEITUNG"
   dateISO?: string;
 }
 
 export async function generateRechnungPdf(input: InvoiceInput): Promise<Uint8Array> {
   const { name, orderId } = input;
-  const amount = input.amountCHF ?? 1100;
-  const productName = (input.productName ?? "HEIMWEH BEGLEITUNG").toUpperCase();
+  const amount = input.amountCHF;
+  const productName = (input.productName ?? "GEGENWIND BEGLEITUNG").toUpperCase();
   const dateObj = input.dateISO ? new Date(input.dateISO) : new Date();
   const dateStr = dateObj.toLocaleDateString("de-CH", { day: "2-digit", month: "2-digit", year: "numeric" });
 
@@ -305,7 +297,9 @@ export async function generateRechnungPdf(input: InvoiceInput): Promise<Uint8Arr
       color: TEXT_DARK,
     });
   };
-  const priceStr = `CHF ${amount.toFixed(2)}`;
+  const hasAmount = typeof amount === "number" && Number.isFinite(amount) && amount > 0;
+  const priceStr = hasAmount && typeof amount === "number" ? `CHF ${amount.toFixed(2)}` : "-";
+  const totalStr = hasAmount ? priceStr : "Gemaess Bestellung";
   row("1", marginX + 8);
   row(productName, marginX + 50);
   row("1", marginX + 260);
@@ -322,8 +316,8 @@ export async function generateRechnungPdf(input: InvoiceInput): Promise<Uint8Arr
   y -= 18;
 
   page.drawText("GESAMTSUMME", { x: marginX, y, size: 11, font: fonts.bold, color: BROWN_DEEP });
-  const totalW = fonts.bold.widthOfTextAtSize(priceStr, 11);
-  page.drawText(priceStr, { x: A4_W - marginX - totalW, y, size: 11, font: fonts.bold, color: BROWN_DEEP });
+  const totalW = fonts.bold.widthOfTextAtSize(totalStr, 11);
+  page.drawText(totalStr, { x: A4_W - marginX - totalW, y, size: 11, font: fonts.bold, color: BROWN_DEEP });
   y -= 32;
 
   const note = "Der Betrag wurde bereits ueber ThriveCart bezahlt. Diese Rechnung dient als Beleg. Vielen Dank fuer dein Vertrauen.";

@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import bridgeAsset from "@/assets/carina-bridge.jpeg.asset.json";
 import handsAsset from "@/assets/heimweh-hands.jpeg.asset.json";
 import faceAsset from "@/assets/heimweh-face.jpeg.asset.json";
@@ -96,6 +96,8 @@ const CSS = `
 .gw .hero-title { font-size:clamp(64px,19vw,300px); line-height:0.88; margin-bottom:30px; margin-left:-0.03em; animation:gwUp 1s 0.5s both; }
 .gw .hero-slogan { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:clamp(23px,3.1vw,44px); line-height:1.25; color:var(--cream); max-width:900px; animation:gwUp 1s 0.8s both; }
 .gw .hero-slogan b { font-weight:600; color:var(--gold-l); }
+.gw .hero > .hero-video-toggle { position:absolute; z-index:2; top:86px; right:52px; border:1px solid rgba(242,234,219,0.45); background:rgba(21,16,11,0.58); color:var(--cream); padding:10px 15px; font-family:'Poppins',sans-serif; font-size:10px; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; cursor:pointer; backdrop-filter:blur(8px); }
+.gw .hero > .hero-video-toggle:hover, .gw .hero > .hero-video-toggle:focus-visible { background:rgba(21,16,11,0.85); border-color:var(--gold); }
 
 .gw .strip { background:var(--gold); color:var(--ink); padding:22px 52px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px 32px; }
 .gw .strip span { font-family:'Anton',sans-serif; text-transform:uppercase; font-size:clamp(18px,2.4vw,30px); letter-spacing:0.03em; line-height:1.2; }
@@ -230,6 +232,7 @@ const CSS = `
   .gw .nav-cta { font-size:10px; padding:10px 14px; letter-spacing:0.1em; }
   .gw .hero { padding:0 24px 64px; }
   .gw .hero-bg { object-position:center center; }
+  .gw .hero > .hero-video-toggle { top:76px; right:24px; padding:9px 12px; font-size:9px; }
   .gw .strip { padding:18px 24px; }
   .gw .cards, .gw .steps, .gw .ba, .gw .quotes { grid-template-columns:1fr; }
   .gw .card { padding:36px 26px; }
@@ -353,7 +356,7 @@ const FAQ: Array<[string, string]> = [
   ["Was passiert in einer Session?", "Wir arbeiten mit deinem Körper, deinen Emotionen und deiner Stimme. Genau mit den Momenten, in denen du dich sonst zurückhältst. Es ist kein reines Gespräch, sondern ein gehaltener Prozess."],
   ["Muss ich schon Erfahrung mit Körperarbeit haben?", "Nein. Du wirst achtsam begleitet. Du musst nichts richtig machen und nichts leisten."],
   ["Ist GEGENWIND Therapie?", "Nein. GEGENWIND ersetzt keine Psychotherapie. Es ist eine körperorientierte Begleitung für Selbstvertrauen, Standhaftigkeit und eine eigene Stimme."],
-  ["Kann ich in Raten zahlen?", "Ja, Ratenzahlung ist auf Anfrage möglich. Sprich mich im Vibecall einfach darauf an."],
+  ["Wie erfahre ich mehr über Inhalt und Konditionen?", "Im Vibecall besprechen wir dein Anliegen und welche Begleitung dazu passt. Du bekommst alle Informationen transparent, bevor du dich entscheidest."],
   ["Wo findet es statt?", "In Zürich, Pfingstweidstrasse 31. Die Sessions finden live und in Präsenz statt."],
 ];
 
@@ -379,6 +382,48 @@ function Media({ children, size, caption }: { children: ReactNode; size: string;
 
 function Index() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [heroPlaying, setHeroPlaying] = useState(false);
+  const heroVideoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = heroVideoRef.current;
+    if (!video) return;
+
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncPlayingState = () => setHeroPlaying(!video.paused);
+    const startIfAllowed = () => {
+      if (motionPreference.matches || document.hidden) return;
+      video.play().catch(() => setHeroPlaying(false));
+    };
+    const handleMotionPreference = () => {
+      if (motionPreference.matches) video.pause();
+      else startIfAllowed();
+    };
+    const handleVisibility = () => {
+      if (!document.hidden) startIfAllowed();
+    };
+
+    video.addEventListener("play", syncPlayingState);
+    video.addEventListener("pause", syncPlayingState);
+    motionPreference.addEventListener("change", handleMotionPreference);
+    document.addEventListener("visibilitychange", handleVisibility);
+    startIfAllowed();
+
+    return () => {
+      video.pause();
+      video.removeEventListener("play", syncPlayingState);
+      video.removeEventListener("pause", syncPlayingState);
+      motionPreference.removeEventListener("change", handleMotionPreference);
+      document.removeEventListener("visibilitychange", handleVisibility);
+    };
+  }, []);
+
+  const toggleHeroVideo = () => {
+    const video = heroVideoRef.current;
+    if (!video) return;
+    if (video.paused) video.play().catch(() => setHeroPlaying(false));
+    else video.pause();
+  };
 
   useEffect(() => {
     const obs = new IntersectionObserver(
@@ -391,7 +436,7 @@ function Index() {
     );
     document.querySelectorAll(".gw .reveal").forEach((el) => obs.observe(el));
 
-    const videos = Array.from(document.querySelectorAll<HTMLVideoElement>(".gw video"));
+    const videos = Array.from(document.querySelectorAll<HTMLVideoElement>(".gw video:not([data-hero-video])"));
     const playVideo = (video: HTMLVideoElement) => {
       video.muted = true;
       video.defaultMuted = true;
@@ -440,7 +485,21 @@ function Index() {
 
       {/* HERO */}
       <header className="hero">
-        <img src={bridgeImg} alt="" className="hero-bg" fetchPriority="high" />
+        <video
+          ref={heroVideoRef}
+          data-hero-video
+          src={video1}
+          poster={bridgeImg}
+          muted
+          loop
+          playsInline
+          preload="auto"
+          className="hero-bg"
+          aria-hidden="true"
+        />
+        <button type="button" className="hero-video-toggle" onClick={toggleHeroVideo}>
+          {heroPlaying ? "Video pausieren" : "Video abspielen"}
+        </button>
         <p className="hero-label">Für Frauen, die ihren eigenen Weg gehen</p>
         <h1 className="hero-title">Gegen<em>wind</em></h1>
         <p className="hero-slogan">
@@ -472,8 +531,8 @@ function Index() {
         </div>
       </section>
 
-      <Media size="media-video" caption="Dein Körper weiss, wie Stehenbleiben geht.">
-        <video src={video1} muted loop playsInline autoPlay preload="auto" className="video-speaker" />
+      <Media size="media-video" caption="Du musst nicht zurück. Du darfst deinen Weg gehen.">
+        <img src={bridgeImg} alt="Frau geht entschlossen ihren eigenen Weg" loading="lazy" />
       </Media>
 
       {/* SPIEGEL */}
@@ -713,38 +772,12 @@ function Index() {
           <p className="lead narrow reveal d2">Ein sicherer Raum, in dem du üben darfst, was du dich draussen noch nicht traust. Bis du es draussen tust.</p>
 
           <div className="offer-box reveal">
-            <span className="label">Was enthalten ist</span>
-            <div className="offer-item">
-              <span className="offer-n">3x</span>
-              <div>
-                <p className="offer-t">1:1 Session live, je ca. 2 Stunden</p>
-                <p className="offer-b">Zürich, Pfingstweidstrasse 31. Körperorientierte Arbeit, kein reines Gespräch. Damit sich Standhaftigkeit in deinem Nervensystem verankert.</p>
-              </div>
-            </div>
-            <div className="offer-item">
-              <span className="offer-n">2x</span>
-              <div>
-                <p className="offer-t">Embodiment-Aufnahmen für zuhause</p>
-                <p className="offer-b">Geführte Aufnahmen für die Zeit zwischen den Sessions, damit das Erlebte im Alltag ankommt.</p>
-              </div>
-            </div>
-            <div className="offer-item">
-              <span className="offer-n">+</span>
-              <div>
-                <p className="offer-t">WhatsApp-Begleitung zwischen den Sessions</p>
-                <p className="offer-b">Vor dem schwierigen Gespräch, nach dem Familienessen, mitten im Zweifel: Du bist nicht allein.</p>
-              </div>
-            </div>
-          </div>
-          <div className="why reveal">
-            <p>Ich begleite nur wenige Frauen gleichzeitig, weil diese Arbeit eng und tief ist. Wenn du nicht noch ein Jahr lang leise bleiben willst: Das ist dein Schritt.</p>
-          </div>
-
-          <div className="price">
-            <span className="label reveal">Investition</span>
-            <p className="price-amount reveal d1">CHF 1100</p>
-            <p className="price-note reveal d2">Ratenzahlung möglich · Twint, Überweisung, Bitcoin oder Bar</p>
-            <Link to="/buchen" className="btn btn-gold reveal d3">Ich bin es mir wert.</Link>
+            <span className="label">Dein erster Schritt</span>
+            <p className="offer-t">Wir schauen gemeinsam, was du jetzt brauchst.</p>
+            <p className="offer-b" style={{ marginTop: 12, fontSize: 16, lineHeight: 1.75 }}>
+              Im kostenfreien Vibecall sprechen wir über dein Anliegen und welche Begleitung dazu passt. Du bekommst alle Informationen zu Inhalt, Ablauf und Konditionen, bevor du dich entscheidest.
+            </p>
+            <Link to="/buchen" className="btn btn-gold" style={{ marginTop: 32 }}>Ich will meinen Weg gehen.</Link>
           </div>
         </div>
       </section>
@@ -808,8 +841,8 @@ function Index() {
             <Link to="/buchen" className="btn btn-gold">Ich steige auf.</Link>
           </div>
           <p className="final-details reveal">
-            CHF 1100 · 3 x 1:1 Session (je ca. 2h) · 2 Embodiment-Aufnahmen · WhatsApp-Begleitung<br />
-            Ratenzahlung möglich · Zürich, Pfingstweidstrasse 31
+            Persönliche 1:1 Begleitung mit Carina Kolb<br />
+            Dein erster Schritt: ein kostenfreier Vibecall
           </p>
         </div>
       </section>
