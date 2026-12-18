@@ -319,7 +319,7 @@ export async function generateRechnungPdf(input: InvoiceInput): Promise<Uint8Arr
   page.drawText(totalStr, { x: A4_W - marginX - totalW, y, size: 11, font: fonts.bold, color: GREEN });
   y -= 32;
 
-  const note = "Der Betrag wurde bereits über ThriveCart bezahlt. Diese Rechnung dient als Beleg. Vielen Dank für dein Vertrauen.";
+  const note = "Der Betrag wurde bereits über Stripe bezahlt. Diese Rechnung dient als Beleg. Vielen Dank für dein Vertrauen.";
   const noteLines = wrap(note, fonts.italic, 10.5, contentW);
   for (const line of noteLines) {
     page.drawText(line, { x: marginX, y, size: 10.5, font: fonts.italic, color: GREEN });

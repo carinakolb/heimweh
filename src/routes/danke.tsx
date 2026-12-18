@@ -265,7 +265,7 @@ function generateRechnung(name: string, orderId: string, amountCHF?: number) {
   doc.setFont("helvetica", "normal");
   doc.setFontSize(10.5);
   doc.setTextColor(...GREEN);
-  const note = `Der Betrag wurde bereits über ThriveCart bezahlt. Diese Rechnung dient als Beleg. Vielen Dank für dein Vertrauen.`;
+  const note = `Der Betrag wurde bereits über Stripe bezahlt. Diese Rechnung dient als Beleg. Vielen Dank für dein Vertrauen.`;
   doc.text(doc.splitTextToSize(note, contentW), marginX, y);
 
   y += 18;

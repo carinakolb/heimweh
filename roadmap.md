@@ -15,3 +15,5 @@
 - [x] Kontaktmail hallo@carinakolb.ch auf Website, Rechnung und in die Mail setzen.
 - [x] Wohnadresse von Website, Rechnung und Mail nehmen; sie steht nur noch im Rahmenvertrag.
 - [x] Adresse im Rahmenvertrag bestätigt: Pfingstweidstrasse 31, Zürich.
+- [x] Rechnung und Mail nennen Stripe statt ThriveCart als Zahlungsweg.
+- [ ] Zahlung über Stripe-Zahlungslink: wartet auf Carinas Link; danach Link einsetzen und alte ThriveCart-Anbindung entfernen.

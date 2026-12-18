@@ -108,7 +108,7 @@ const Email = ({
             <Text style={paragraph}>
               Bestellnummer: <strong>{orderId ?? '-'}</strong>
               <br />
-              Betrag: <strong>{typeof amountCHF === 'number' ? `CHF ${amountCHF.toFixed(2)}` : 'Gemäss Bestellbestätigung'}</strong> (bezahlt via ThriveCart)
+              Betrag: <strong>{typeof amountCHF === 'number' ? `CHF ${amountCHF.toFixed(2)}` : 'Gemäss Bestellbestätigung'}</strong> (bezahlt via Stripe)
             </Text>
 
             <Hr style={hr} />
