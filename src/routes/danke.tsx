@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { jsPDF } from "jspdf";
 import { parseInvoiceAmount } from "@/lib/invoice-amount";
+import { getThankYouName } from "@/lib/thank-you-name";
 
 export const Route = createFileRoute("/danke")({
   staticData: { sitemap: false },
@@ -17,7 +18,7 @@ export const Route = createFileRoute("/danke")({
     ],
   }),
   validateSearch: (search: Record<string, unknown>) => ({
-    name: typeof search.name === "string" ? search.name : "",
+    name: getThankYouName(search),
     email: typeof search.email === "string" ? search.email : "",
     order: typeof search.order === "string" ? search.order : "",
     amount: parseInvoiceAmount(search["amount"]),
