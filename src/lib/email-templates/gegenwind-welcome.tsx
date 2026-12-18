@@ -93,17 +93,12 @@ const Email = ({
             <Hr style={hr} />
 
             <Heading as="h3" style={h3}>
-              NAECHSTER SCHRITT: DEIN VIBECALL
+              WIE ES WEITERGEHT
             </Heading>
             <Text style={paragraph}>
-              Damit wir starten können, buche dir jetzt deinen persönlichen Vibecall mit mir.
-              Wir schauen gemeinsam, wo du stehst und wie unser Weg aussieht.
+              Ich melde mich innert 48 Stunden persönlich bei dir für die Terminvereinbarung
+              und sende dir den Anamnesebogen per Mail oder WhatsApp zu.
             </Text>
-            <Section style={{ marginTop: '16px' }}>
-              <Button href={calendlyUrl ?? 'https://calendly.com/carina-kolb/vibe-call'} style={btnPrimary}>
-                Buche einen Vibecall
-              </Button>
-            </Section>
 
             <Hr style={hr} />
 
@@ -120,11 +115,7 @@ const Email = ({
 
             <Text style={muted}>
               Falls du Fragen hast, antworte einfach auf diese Mail oder erreiche mich unter
-              079 612 64 15 oder{' '}
-              <Link href="https://instagram.com/souveraen.sein" style={link}>
-                @souveraen.sein
-              </Link>
-              .
+              079 612 64 15.
             </Text>
 
             <Text style={signature}>Bis bald,<br />Carina</Text>
@@ -134,8 +125,8 @@ const Email = ({
             <Text style={footerText}>
               Carina Kolb . Eichstutz 12 . 8634 Hombrechtikon
               <br />
-              <Link href="https://souveraensein.ch" style={footerLink}>
-                souveraensein.ch
+              <Link href="https://carinakolb.ch" style={footerLink}>
+                carinakolb.ch
               </Link>
             </Text>
           </Section>
@@ -149,7 +140,7 @@ const Email = ({
 const main: React.CSSProperties = {
   backgroundColor: '#ffffff',
   fontFamily: "'Poppins', 'Helvetica Neue', Arial, sans-serif",
-  color: '#281c12',
+  color: '#1F3A2E',
   margin: 0,
   padding: 0,
 }
@@ -157,17 +148,17 @@ const main: React.CSSProperties = {
 const container: React.CSSProperties = {
   maxWidth: '600px',
   margin: '0 auto',
-  backgroundColor: '#f8f3e8',
+  backgroundColor: '#E9DFCF',
 }
 
 const headerBand: React.CSSProperties = {
-  backgroundColor: '#1c120a',
+  backgroundColor: '#1F3A2E',
   padding: '40px 30px 32px',
   textAlign: 'center' as const,
 }
 
 const eyebrow: React.CSSProperties = {
-  color: '#c49e5c',
+  color: '#E4572E',
   letterSpacing: '0.4em',
   fontSize: '11px',
   fontWeight: 500,
@@ -176,17 +167,16 @@ const eyebrow: React.CSSProperties = {
 }
 
 const h1: React.CSSProperties = {
-  color: '#f8f3e8',
+  color: '#ffffff',
   fontSize: '22px',
-  letterSpacing: '0.18em',
-  fontWeight: 400,
+  letterSpacing: '0.12em',
+  fontWeight: 800,
   margin: 0,
   lineHeight: 1.3,
 }
 
 const headerSub: React.CSSProperties = {
-  color: '#dec082',
-  fontStyle: 'italic' as const,
+  color: '#ffffff',
   fontSize: '13px',
   marginTop: '10px',
 }
@@ -196,16 +186,16 @@ const content: React.CSSProperties = {
 }
 
 const h2: React.CSSProperties = {
-  color: '#1c120a',
+  color: '#1F3A2E',
   fontSize: '22px',
-  fontWeight: 400,
+  fontWeight: 800,
   letterSpacing: '0.04em',
   margin: '0 0 20px 0',
   lineHeight: 1.3,
 }
 
 const h3: React.CSSProperties = {
-  color: '#c49e5c',
+  color: '#1F3A2E',
   fontSize: '12px',
   letterSpacing: '0.28em',
   fontWeight: 600,
@@ -214,7 +204,7 @@ const h3: React.CSSProperties = {
 }
 
 const paragraph: React.CSSProperties = {
-  color: '#281c12',
+  color: '#1F3A2E',
   fontSize: '15px',
   lineHeight: 1.7,
   margin: '10px 0',
@@ -222,16 +212,15 @@ const paragraph: React.CSSProperties = {
 }
 
 const muted: React.CSSProperties = {
-  color: '#6e5c48',
+  color: '#546C60',
   fontSize: '13px',
   lineHeight: 1.6,
-  fontStyle: 'italic' as const,
   margin: '14px 0 0 0',
 }
 
 const btnPrimary: React.CSSProperties = {
-  backgroundColor: '#1c120a',
-  color: '#f8f3e8',
+  backgroundColor: '#E4572E',
+  color: '#ffffff',
   padding: '14px 24px',
   borderRadius: '2px',
   textDecoration: 'none',
@@ -239,13 +228,13 @@ const btnPrimary: React.CSSProperties = {
   letterSpacing: '0.2em',
   textTransform: 'uppercase' as const,
   display: 'inline-block',
-  border: '1px solid #c49e5c',
+  border: '1px solid #E4572E',
   fontWeight: 500,
 }
 
 const btnSecondary: React.CSSProperties = {
   backgroundColor: 'transparent',
-  color: '#1c120a',
+  color: '#1F3A2E',
   padding: '14px 24px',
   borderRadius: '2px',
   textDecoration: 'none',
@@ -253,37 +242,36 @@ const btnSecondary: React.CSSProperties = {
   letterSpacing: '0.2em',
   textTransform: 'uppercase' as const,
   display: 'inline-block',
-  border: '1px solid #1c120a',
+  border: '1px solid #1F3A2E',
   fontWeight: 500,
 }
 
 const hr: React.CSSProperties = {
   border: 'none',
-  borderTop: '1px solid rgba(196, 158, 92, 0.35)',
+  borderTop: '1px solid rgba(31, 58, 46, 0.2)',
   margin: '30px 0 24px',
 }
 
 const link: React.CSSProperties = {
-  color: '#c49e5c',
+  color: '#1F3A2E',
   textDecoration: 'underline',
 }
 
 const signature: React.CSSProperties = {
-  fontStyle: 'italic' as const,
   fontSize: '16px',
-  color: '#362618',
+  color: '#1F3A2E',
   marginTop: '26px',
   lineHeight: 1.4,
 }
 
 const footer: React.CSSProperties = {
-  backgroundColor: '#1c120a',
+  backgroundColor: '#1F3A2E',
   padding: '22px 30px',
   textAlign: 'center' as const,
 }
 
 const footerText: React.CSSProperties = {
-  color: '#dec082',
+  color: '#ffffff',
   fontSize: '11px',
   lineHeight: 1.7,
   margin: 0,
@@ -291,7 +279,7 @@ const footerText: React.CSSProperties = {
 }
 
 const footerLink: React.CSSProperties = {
-  color: '#dec082',
+  color: '#ffffff',
   textDecoration: 'underline',
 }
 

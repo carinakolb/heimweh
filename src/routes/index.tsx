@@ -15,7 +15,7 @@ const waterfallImg = waterfallAsset.url;
 const video1 = videoAsset.url;
 const video2 = video2Asset.url;
 const video3 = video3Asset.url;
-const IG_URL = "https://instagram.com/souveraen.sein";
+const IG_URL = "https://instagram.com/carinakolb_";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -392,7 +392,7 @@ function CtaBar({ text, button, gold }: { text: string; button: string; gold?: b
 function Media({ children, size, caption }: { children: ReactNode; size: string; caption: string }) {
   return (
     <section className="media-section">
-      <a href={IG_URL} target="_blank" rel="noopener noreferrer" className={`media-frame ${size}`} aria-label="@souveraen.sein auf Instagram">
+      <a href={IG_URL} target="_blank" rel="noopener noreferrer" className={`media-frame ${size}`} aria-label="Carina Kolb auf Instagram">
         {children}
         <span className="media-caption">{caption}</span>
       </a>
@@ -895,7 +895,7 @@ function Index() {
 
       <footer>
         <div className="footer-contact">
-          <a href={IG_URL} target="_blank" rel="noopener noreferrer">@souveraen.sein</a>
+          <a href={IG_URL} target="_blank" rel="noopener noreferrer">@carinakolb_</a>
           <a href="tel:+41796126415">079 612 64 15</a>
           <span>Zürich, Pfingstweidstrasse 31</span>
         </div>

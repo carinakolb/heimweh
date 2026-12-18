@@ -16,10 +16,10 @@ describe("Seitenverzeichnis", () => {
     assert.deepEqual(sitemapStaticPaths(router), ["/", "/buchen"]);
   });
   it("verwendet die öffentliche Domain ohne erfundenes Änderungsdatum", () => {
-    const xml = sitemapXML("https://souveraensein.ch", [{ path: "/" }, { path: "/buchen" }]);
-    assert.ok(xml.includes("<loc>https://souveraensein.ch/</loc>"));
-    assert.ok(xml.includes("<loc>https://souveraensein.ch/buchen</loc>"));
+    const xml = sitemapXML("https://carinakolb.ch", [{ path: "/" }, { path: "/buchen" }]);
+    assert.ok(xml.includes("<loc>https://carinakolb.ch/</loc>"));
+    assert.ok(xml.includes("<loc>https://carinakolb.ch/buchen</loc>"));
     assert.ok(!xml.includes("lastmod"));
-    assert.throws(() => sitemapXML("https://souveraensein.ch", [{ path: "//other.example/" }]));
+    assert.throws(() => sitemapXML("https://carinakolb.ch", [{ path: "//other.example/" }]));
   });
 });

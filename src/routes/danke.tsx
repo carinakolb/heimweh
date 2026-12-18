@@ -26,53 +26,51 @@ export const Route = createFileRoute("/danke")({
 });
 
 // ---------- Gegenwind PDF Style Helpers ----------
-const BROWN_DEEP: [number, number, number] = [28, 18, 10];
-const BROWN_MID: [number, number, number] = [54, 38, 24];
-const GOLD: [number, number, number] = [196, 158, 92];
-const GOLD_LIGHT: [number, number, number] = [222, 192, 130];
-const CREAM: [number, number, number] = [248, 243, 232];
-const TEXT_DARK: [number, number, number] = [40, 28, 18];
-const TEXT_MUTED: [number, number, number] = [110, 92, 72];
+const GREEN: [number, number, number] = [31, 58, 46];
+const ORANGE: [number, number, number] = [228, 87, 46];
+const BEIGE: [number, number, number] = [233, 223, 207];
+const WHITE: [number, number, number] = [255, 255, 255];
+const TEXT_MUTED: [number, number, number] = [84, 108, 96];
 
 function gegenwindHeader(doc: jsPDF, title: string, subtitle?: string) {
   const w = doc.internal.pageSize.getWidth();
-  // Deep brown header band
-  doc.setFillColor(...BROWN_DEEP);
+  // Green header band
+  doc.setFillColor(...GREEN);
   doc.rect(0, 0, w, 55, "F");
-  // Gold hairline
-  doc.setDrawColor(...GOLD);
+  // Orange line
+  doc.setDrawColor(...ORANGE);
   doc.setLineWidth(0.4);
   doc.line(20, 58, w - 20, 58);
 
-  doc.setTextColor(248, 243, 232);
-  doc.setFont("times", "normal");
-  doc.setFontSize(34);
-  doc.text(title, w / 2, 28, { align: "center" });
+  doc.setTextColor(...WHITE);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(32);
+  doc.text(title.toUpperCase(), w / 2, 28, { align: "center" });
 
   if (subtitle) {
-    doc.setTextColor(...GOLD_LIGHT);
-    doc.setFont("times", "italic");
-    doc.setFontSize(13);
-    doc.text(subtitle, w / 2, 40, { align: "center" });
+    doc.setTextColor(...ORANGE);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(12);
+    doc.text(subtitle.toUpperCase(), w / 2, 40, { align: "center" });
   }
 }
 
 function gegenwindFooter(doc: jsPDF, line: string) {
   const w = doc.internal.pageSize.getWidth();
   const h = doc.internal.pageSize.getHeight();
-  doc.setDrawColor(...GOLD);
+  doc.setDrawColor(...ORANGE);
   doc.setLineWidth(0.2);
   doc.line(20, h - 18, w - 20, h - 18);
-  doc.setFont("times", "italic");
+  doc.setFont("helvetica", "normal");
   doc.setFontSize(9);
   doc.setTextColor(...TEXT_MUTED);
   doc.text(line, w / 2, h - 11, { align: "center" });
 }
 
-function setCreamBackground(doc: jsPDF) {
+function setPageBackground(doc: jsPDF) {
   const w = doc.internal.pageSize.getWidth();
   const h = doc.internal.pageSize.getHeight();
-  doc.setFillColor(...CREAM);
+  doc.setFillColor(...BEIGE);
   doc.rect(0, 0, w, h, "F");
 }
 
@@ -83,23 +81,23 @@ function generateRahmenvertrag(name: string) {
   const marginX = 22;
   const contentW = w - marginX * 2;
 
-  setCreamBackground(doc);
+  setPageBackground(doc);
   gegenwindHeader(doc, "GEGENWIND", "Steig auf. Steh zu dir.");
 
-  doc.setTextColor(...GOLD);
-  doc.setFont("times", "italic");
-  doc.setFontSize(11);
+  doc.setTextColor(...WHITE);
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(10);
   doc.text("Rahmenbedingungen - GEGENWIND Begleitung", w / 2, 50, { align: "center" });
 
   let y = 72;
-  doc.setFont("times", "italic");
+  doc.setFont("helvetica", "normal");
   doc.setFontSize(11);
-  doc.setTextColor(...TEXT_DARK);
+  doc.setTextColor(...GREEN);
   const intro = `Schön${name ? ` ${name}` : ""}, dass du da bist. Damit unsere Zusammenarbeit für dich so klar und sicher wie möglich ist, findest du hier die Rahmenbedingungen unserer gemeinsamen Zeit.`;
   doc.text(doc.splitTextToSize(intro, contentW), marginX, y);
   y += 22;
 
-  doc.setDrawColor(...GOLD);
+  doc.setDrawColor(...ORANGE);
   doc.setLineWidth(0.2);
   doc.line(marginX, y, w - marginX, y);
   y += 10;
@@ -126,17 +124,17 @@ function generateRahmenvertrag(name: string) {
   for (const [heading, body] of sections) {
     if (y > 250) {
       doc.addPage();
-      setCreamBackground(doc);
+      setPageBackground(doc);
       y = 28;
     }
-    doc.setFont("times", "bold");
-    doc.setFontSize(12.5);
-    doc.setTextColor(...GOLD);
-    doc.text(heading, marginX, y);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(12);
+    doc.setTextColor(...GREEN);
+    doc.text(heading.toUpperCase(), marginX, y);
     y += 6;
-    doc.setFont("times", "normal");
+    doc.setFont("helvetica", "normal");
     doc.setFontSize(10.5);
-    doc.setTextColor(...TEXT_DARK);
+    doc.setTextColor(...GREEN);
     const lines = doc.splitTextToSize(body, contentW);
     doc.text(lines, marginX, y);
     y += lines.length * 5 + 6;
@@ -144,38 +142,38 @@ function generateRahmenvertrag(name: string) {
 
   if (y > 235) {
     doc.addPage();
-    setCreamBackground(doc);
+    setPageBackground(doc);
     y = 28;
   }
 
-  doc.setDrawColor(...GOLD);
+  doc.setDrawColor(...ORANGE);
   doc.setLineWidth(0.2);
   doc.line(marginX, y, w - marginX, y);
   y += 10;
 
-  doc.setFont("times", "italic");
+  doc.setFont("helvetica", "bold");
   doc.setFontSize(11);
-  doc.setTextColor(...TEXT_DARK);
+  doc.setTextColor(...GREEN);
   doc.text("Ich habe die Rahmenbedingungen gelesen und bin einverstanden.", marginX, y);
   y += 14;
 
-  doc.setFont("times", "normal");
+  doc.setFont("helvetica", "normal");
   doc.setFontSize(10.5);
   doc.setTextColor(...TEXT_MUTED);
   doc.text("Ort, Datum:", marginX, y);
-  doc.setDrawColor(...BROWN_MID);
+  doc.setDrawColor(...GREEN);
   doc.line(marginX + 24, y + 1, marginX + 95, y + 1);
   y += 12;
   doc.text("Unterschrift:", marginX, y);
   doc.line(marginX + 24, y + 1, marginX + 95, y + 1);
   y += 12;
   doc.text("Name:", marginX, y);
-  doc.setTextColor(...TEXT_DARK);
+  doc.setTextColor(...GREEN);
   doc.text(name || "", marginX + 24, y);
-  doc.setDrawColor(...BROWN_MID);
+  doc.setDrawColor(...GREEN);
   doc.line(marginX + 24, y + 1, marginX + 95, y + 1);
 
-  gegenwindFooter(doc, "@souveraen.sein  ·  Pfingstweidstrasse 31, Zürich");
+  gegenwindFooter(doc, "Carina Kolb  ·  Pfingstweidstrasse 31, Zürich");
 
   doc.save(`Rahmenvertrag_Gegenwind${name ? `_${name.replace(/\s+/g, "_")}` : ""}.pdf`);
 }
@@ -187,15 +185,15 @@ function generateRechnung(name: string, orderId: string, amountCHF?: number) {
   const marginX = 22;
   const contentW = w - marginX * 2;
 
-  setCreamBackground(doc);
+  setPageBackground(doc);
   gegenwindHeader(doc, "CARINA KOLB", "GEGENWIND");
 
   let y = 78;
 
   // Customer name
-  doc.setFont("times", "normal");
+  doc.setFont("helvetica", "normal");
   doc.setFontSize(11);
-  doc.setTextColor(...TEXT_DARK);
+  doc.setTextColor(...GREEN);
   doc.text((name || "Kundin").toUpperCase(), marginX, y);
 
   y += 18;
@@ -208,25 +206,26 @@ function generateRechnung(name: string, orderId: string, amountCHF?: number) {
   const priceStr = hasAmount && typeof amountCHF === "number" ? `CHF ${amountCHF.toFixed(2)}` : "-";
   const totalStr = hasAmount ? priceStr : "Gemäss Bestellung";
 
-  doc.setTextColor(...TEXT_DARK);
+  doc.setTextColor(...GREEN);
+  doc.setFont("helvetica", "bold");
   doc.setFontSize(11);
   doc.text(`RECHNUNG #${invoiceNo}`, marginX, y);
   doc.text(dateStr, w - marginX, y, { align: "right" });
 
   y += 12;
 
-  // Table header - gold band
+  // Table header - orange band
   const rowH = 11;
-  doc.setFillColor(...GOLD);
+  doc.setFillColor(...ORANGE);
   doc.rect(marginX, y, contentW, rowH, "F");
-  doc.setFont("times", "bold");
+  doc.setFont("helvetica", "bold");
   doc.setFontSize(9.5);
-  doc.setTextColor(...BROWN_DEEP);
+  doc.setTextColor(...WHITE);
   const colX = {
     pos: marginX + 4,
     leistung: marginX + 22,
-    anzahl: marginX + 95,
-    preis: marginX + 120,
+    anzahl: marginX + 86,
+    preis: marginX + 106,
     betrag: w - marginX - 4,
   };
   doc.text("POS", colX.pos, y + 7);
@@ -238,9 +237,9 @@ function generateRechnung(name: string, orderId: string, amountCHF?: number) {
   y += rowH;
 
   // Row
-  doc.setFont("times", "normal");
+  doc.setFont("helvetica", "normal");
   doc.setFontSize(10.5);
-  doc.setTextColor(...TEXT_DARK);
+  doc.setTextColor(...GREEN);
   doc.text("1", colX.pos, y + 8);
   doc.text("GEGENWIND BEGLEITUNG", colX.leistung, y + 8);
   doc.text("1", colX.anzahl, y + 8);
@@ -248,52 +247,52 @@ function generateRechnung(name: string, orderId: string, amountCHF?: number) {
   doc.text(priceStr, colX.betrag, y + 8, { align: "right" });
 
   y += 16;
-  doc.setDrawColor(...GOLD);
+  doc.setDrawColor(...ORANGE);
   doc.setLineWidth(0.3);
   doc.line(marginX, y, w - marginX, y);
   y += 9;
 
-  doc.setFont("times", "bold");
+  doc.setFont("helvetica", "bold");
   doc.setFontSize(11);
-  doc.setTextColor(...BROWN_DEEP);
+  doc.setTextColor(...GREEN);
   doc.text("GESAMTSUMME", marginX, y);
   doc.text(totalStr, w - marginX, y, { align: "right" });
 
   y += 22;
 
   // Thank-you note
-  doc.setFont("times", "italic");
+  doc.setFont("helvetica", "normal");
   doc.setFontSize(10.5);
-  doc.setTextColor(...TEXT_DARK);
+  doc.setTextColor(...GREEN);
   const note = `Der Betrag wurde bereits über ThriveCart bezahlt. Diese Rechnung dient als Beleg. Vielen Dank für dein Vertrauen.`;
   doc.text(doc.splitTextToSize(note, contentW), marginX, y);
 
   y += 18;
-  doc.setFont("times", "italic");
-  doc.setFontSize(16);
-  doc.setTextColor(...BROWN_MID);
-  doc.text("Carina Kolb", marginX, y);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(14);
+  doc.setTextColor(...ORANGE);
+  doc.text("CARINA KOLB", marginX, y);
 
-  // Footer band - deep brown
+  // Footer band - green
   const h = doc.internal.pageSize.getHeight();
   const footerH = 42;
-  doc.setFillColor(...BROWN_DEEP);
+  doc.setFillColor(...GREEN);
   doc.rect(0, h - footerH, w, footerH, "F");
-  doc.setDrawColor(...GOLD);
+  doc.setDrawColor(...ORANGE);
   doc.setLineWidth(0.3);
   doc.line(0, h - footerH, w, h - footerH);
 
   const fy = h - footerH + 12;
-  doc.setFont("times", "bold");
+  doc.setFont("helvetica", "bold");
   doc.setFontSize(10);
-  doc.setTextColor(...GOLD_LIGHT);
-  doc.text("Carina Kolb", marginX, fy);
-  doc.text("Bankverbindung", w / 2 - 20, fy);
-  doc.text("Kontakt", w - marginX - 30, fy);
+  doc.setTextColor(...WHITE);
+  doc.text("CARINA KOLB", marginX, fy);
+  doc.text("BANKVERBINDUNG", w / 2 - 20, fy);
+  doc.text("KONTAKT", w - marginX - 30, fy);
 
-  doc.setFont("times", "normal");
+  doc.setFont("helvetica", "normal");
   doc.setFontSize(9.5);
-  doc.setTextColor(248, 243, 232);
+  doc.setTextColor(...WHITE);
   doc.text("GEGENWIND", marginX, fy + 6);
   doc.text("Eichstutz 12", marginX, fy + 11);
   doc.text("8634 Hombrechtikon", marginX, fy + 16);
@@ -302,7 +301,7 @@ function generateRechnung(name: string, orderId: string, amountCHF?: number) {
   doc.text("SWIFT-BIC RAIFCH22", w / 2 - 20, fy + 11);
 
   doc.text("079 612 64 15", w - marginX - 30, fy + 6);
-  doc.text("@souveraen.sein", w - marginX - 30, fy + 11);
+  doc.text("carinakolb.ch", w - marginX - 30, fy + 11);
 
   doc.save(`Rechnung_Gegenwind_${invoiceNo}.pdf`);
 }
@@ -343,13 +342,14 @@ function DankePage() {
           <div className="mx-auto mt-8 h-px w-24 bg-[color:var(--gold)]/60" />
           <p className="mx-auto mt-8 max-w-xl text-base md:text-lg leading-relaxed text-[color:var(--text-body)] font-light">
             Deine Anmeldung ist angekommen. Ich melde mich innert 48&nbsp;Stunden persönlich
-            bei dir, um den ersten Termin zu vereinbaren.
+            bei dir, um den ersten Termin zu vereinbaren, und sende dir den Anamnesebogen
+            per Mail oder WhatsApp.
           </p>
           <p className="mx-auto mt-4 max-w-xl text-sm text-[color:var(--text-muted)] font-medium">
             Bis dahin - atme. Du hast den ersten Schritt gemacht. Jetzt geht es aufwärts.
           </p>
           <p className="mx-auto mt-6 max-w-xl text-sm text-[color:var(--text-muted)]">
-            Du erhältst gleich eine Mail von mir mit Rahmenvertrag und Rechnung.
+            Deinen Rahmenvertrag und deine Rechnung findest du gleich hier. Lade beide am besten jetzt herunter.
           </p>
         </div>
 
@@ -381,14 +381,15 @@ function DankePage() {
             Wie es weitergeht
           </h2>
           <ol className="mx-auto mt-10 max-w-xl space-y-6 text-[color:var(--text-body)] font-light">
-            <Step n="01" text="Du bekommst gleich eine Bestätigungsmail mit deinem Zahlungsbeleg." />
+            <Step n="01" text="Lade deinen Rahmenvertrag und deine Rechnung gleich hier oben herunter." />
             <Step n="02" text="Innert 48 Stunden melde ich mich persönlich bei dir für die Terminvereinbarung." />
-            <Step n="03" text="Wir starten unsere gemeinsame Zeit - in deinem Tempo, in deinem Prozess." />
+            <Step n="03" text="Ich sende dir den Anamnesebogen per Mail oder WhatsApp zu." />
+            <Step n="04" text="Wir starten unsere gemeinsame Zeit - in deinem Tempo, in deinem Prozess." />
           </ol>
         </div>
 
         <p className="mt-20 text-center text-xs uppercase tracking-[0.35em] text-[color:var(--text-muted)]">
-          Carina Kolb · @souveraen.sein
+          Carina Kolb · GEGENWIND
         </p>
       </div>
     </main>

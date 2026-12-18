@@ -87,6 +87,9 @@ function timingSafeEqualStr(a: string, b: string): boolean {
   return result === 0
 }
 
+// Auf true setzen, um die Willkommensmail nach der Zahlung wieder zu verschicken.
+const SEND_WELCOME_EMAIL: boolean = false
+
 export const Route = createFileRoute('/api/public/thrivecart-webhook')({
   staticData: { sitemap: false },
   server: {
@@ -227,6 +230,11 @@ export const Route = createFileRoute('/api/public/thrivecart-webhook')({
           )
         if (upsertErr) {
           console.error('thrivecart-webhook: order upsert failed', upsertErr)
+        }
+
+        // Carina: keine automatische Mail nach der Zahlung. Dokumente gibt es auf der Dankesseite.
+        if (!SEND_WELCOME_EMAIL) {
+          return Response.json({ ok: true, email: 'disabled' })
         }
 
         // Enqueue welcome email

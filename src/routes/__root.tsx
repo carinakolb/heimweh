@@ -87,7 +87,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:description", content: "Für Frauen, die ihren eigenen Weg gehen wollen und dafür Gegenwind bekommen. 1:1 Begleitung mit Carina Kolb." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@souveraensein" },
       { name: "twitter:title", content: "GEGENWIND - Steig auf, statt dich kleinmachen zu lassen" },
       { name: "twitter:description", content: "Für Frauen, die ihren eigenen Weg gehen wollen und dafür Gegenwind bekommen. 1:1 Begleitung mit Carina Kolb." },
       { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/9876c7c0-4b5b-495f-9f7e-4c1fa1311170/id-preview-f836c7a1--82d4b564-678d-43f9-a056-e3326393f0b3.lovable.app-1780808003959.png" },
