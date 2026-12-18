@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect } from "react";
 
 export const Route = createFileRoute("/buchen")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Vibecall buchen - GEGENWIND | Carina Kolb" },

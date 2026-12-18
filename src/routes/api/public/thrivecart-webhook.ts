@@ -88,6 +88,7 @@ function timingSafeEqualStr(a: string, b: string): boolean {
 }
 
 export const Route = createFileRoute('/api/public/thrivecart-webhook')({
+  staticData: { sitemap: false },
   server: {
     handlers: {
       GET: async () =>

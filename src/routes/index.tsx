@@ -18,6 +18,7 @@ const video3 = video3Asset.url;
 const IG_URL = "https://instagram.com/souveraen.sein";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "GEGENWIND - Steig auf, statt dich kleinmachen zu lassen | Carina Kolb" },

@@ -4,6 +4,7 @@ import { jsPDF } from "jspdf";
 import { parseInvoiceAmount } from "@/lib/invoice-amount";
 
 export const Route = createFileRoute("/danke")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "Willkommen bei GEGENWIND | Carina Kolb" },
