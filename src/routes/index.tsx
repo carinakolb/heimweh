@@ -99,7 +99,7 @@ const CSS = `
 .gw .hero-title { font-size:clamp(34px,12.4vw,184px); line-height:1; margin-bottom:30px; margin-left:-0.03em; animation:gwUp 1s 0.5s both; }
 .gw .hero-slogan { font-family:'Poppins',sans-serif; font-weight:500; font-style:normal; font-size:clamp(21px,2.6vw,36px); line-height:1.25; color:var(--cream); max-width:900px; animation:gwUp 1s 0.8s both; }
 .gw .hero-slogan b { font-weight:600; color:var(--gold-l); }
-.gw .hero > .hero-video-toggle { position:absolute; z-index:2; top:86px; right:52px; border:1px solid color-mix(in oklab, var(--cream) 45%, transparent); background:color-mix(in oklab, var(--ink) 58%, transparent); color:var(--cream); padding:10px 15px; font-family:'Poppins',sans-serif; font-size:10px; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; cursor:pointer; backdrop-filter:blur(8px); }
+.gw .hero > .hero-video-toggle { position:absolute; z-index:2; bottom:24px; right:24px; width:44px; height:44px; display:flex; align-items:center; justify-content:center; border:1px solid color-mix(in oklab, var(--cream) 45%, transparent); border-radius:50%; background:color-mix(in oklab, var(--ink) 58%, transparent); color:var(--cream); cursor:pointer; backdrop-filter:blur(8px); }
 .gw .hero > .hero-video-toggle:hover, .gw .hero > .hero-video-toggle:focus-visible { background:color-mix(in oklab, var(--ink) 85%, transparent); border-color:var(--gold); }
 
 .gw .strip { background:var(--gold); color:var(--brand-surface); padding:22px 52px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px 32px; }
@@ -254,7 +254,7 @@ const CSS = `
   .gw .nav-cta { font-size:10px; padding:10px 14px; letter-spacing:0.1em; }
   .gw .hero { padding:0 24px 64px; }
   .gw .hero-bg { object-position:center center; }
-  .gw .hero > .hero-video-toggle { top:76px; right:24px; padding:9px 12px; font-size:9px; }
+  .gw .hero > .hero-video-toggle { bottom:16px; right:16px; }
   .gw .strip { padding:18px 24px; }
   .gw .cards, .gw .steps, .gw .ba, .gw .quotes { grid-template-columns:1fr; }
   .gw .card { padding:36px 26px; }
@@ -519,8 +519,10 @@ function Index() {
           className="hero-bg"
           aria-hidden="true"
         />
-        <button type="button" className="hero-video-toggle" onClick={toggleHeroVideo}>
-          {heroPlaying ? "Video pausieren" : "Video abspielen"}
+        <button type="button" className="hero-video-toggle" onClick={toggleHeroVideo} aria-label={heroPlaying ? "Video pausieren" : "Video abspielen"}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            {heroPlaying ? <path d="M6 4h4v16H6zm8 0h4v16h-4z" /> : <path d="M7 4v16l14-8z" />}
+          </svg>
         </button>
         <p className="hero-label">Für Frauen, die ihren eigenen Weg gehen</p>
         <h1 className="hero-title">Gegen<em>wind</em></h1>
