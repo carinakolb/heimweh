@@ -212,7 +212,7 @@ export async function generateRahmenvertragPdf(name: string): Promise<Uint8Array
   drawSignatureRow("Unterschrift:");
   drawSignatureRow("Name:", name || undefined);
 
-  drawFooter(page, fonts, "Carina Kolb  ·  Eichstutz 12, 8634 Hombrechtikon");
+  drawFooter(page, fonts, "Carina Kolb  ·  Pfingstweidstrasse 31, Zürich  ·  hallo@carinakolb.ch");
 
   return doc.save();
 }
@@ -355,8 +355,7 @@ export async function generateRechnungPdf(input: InvoiceInput): Promise<Uint8Arr
   drawFooterHead("Kontakt", A4_W - marginX - 90);
 
   drawFooterLine("GEGENWIND", marginX, 14);
-  drawFooterLine("Eichstutz 12", marginX, 27);
-  drawFooterLine("8634 Hombrechtikon", marginX, 40);
+  drawFooterLine("hallo@carinakolb.ch", marginX, 27);
 
   drawFooterLine("CH 79 8080 8002 4621 7655 1", A4_W / 2 - 60, 14);
   drawFooterLine("SWIFT-BIC RAIFCH22", A4_W / 2 - 60, 27);

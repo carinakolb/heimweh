@@ -12,4 +12,6 @@
 - [x] Automatische Mail nach der Zahlung abschalten; Dokumente nur noch auf der Dankesseite.
 - [x] Instagram auf @carinakolb_ umstellen und Souverän Sein aus Website und Dokumenten entfernen.
 - [ ] carinakolb.ch als Hauptadresse setzen (Carina, in den Domain-Einstellungen).
-- [ ] E-Mail-Adresse auf carinakolb.ch: wartet auf Carinas Angabe, ob Postfach oder Absender gemeint ist.
+- [x] Kontaktmail hallo@carinakolb.ch auf Website, Rechnung und in die Mail setzen.
+- [x] Wohnadresse von Website, Rechnung und Mail nehmen; sie steht nur noch im Rahmenvertrag.
+- [x] Adresse im Rahmenvertrag bestätigt: Pfingstweidstrasse 31, Zürich.

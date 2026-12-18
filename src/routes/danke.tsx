@@ -173,7 +173,7 @@ function generateRahmenvertrag(name: string) {
   doc.setDrawColor(...GREEN);
   doc.line(marginX + 24, y + 1, marginX + 95, y + 1);
 
-  gegenwindFooter(doc, "Carina Kolb  ·  Pfingstweidstrasse 31, Zürich");
+  gegenwindFooter(doc, "Carina Kolb  ·  Pfingstweidstrasse 31, Zürich  ·  hallo@carinakolb.ch");
 
   doc.save(`Rahmenvertrag_Gegenwind${name ? `_${name.replace(/\s+/g, "_")}` : ""}.pdf`);
 }
@@ -294,8 +294,7 @@ function generateRechnung(name: string, orderId: string, amountCHF?: number) {
   doc.setFontSize(9.5);
   doc.setTextColor(...WHITE);
   doc.text("GEGENWIND", marginX, fy + 6);
-  doc.text("Eichstutz 12", marginX, fy + 11);
-  doc.text("8634 Hombrechtikon", marginX, fy + 16);
+  doc.text("hallo@carinakolb.ch", marginX, fy + 11);
 
   doc.text("CH 79 8080 8002 4621 7655 1", w / 2 - 20, fy + 6);
   doc.text("SWIFT-BIC RAIFCH22", w / 2 - 20, fy + 11);

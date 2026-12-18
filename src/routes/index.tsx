@@ -16,6 +16,7 @@ const video1 = videoAsset.url;
 const video2 = video2Asset.url;
 const video3 = video3Asset.url;
 const IG_URL = "https://instagram.com/carinakolb_";
+const EMAIL = "hallo@carinakolb.ch";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -377,7 +378,7 @@ const FAQ: Array<[string, string]> = [
   ["Muss ich schon Erfahrung mit Körperarbeit haben?", "Nein. Du wirst achtsam begleitet. Du musst nichts richtig machen und nichts leisten."],
   ["Ist GEGENWIND Therapie?", "Nein. GEGENWIND ersetzt keine Psychotherapie. Es ist eine körperorientierte Begleitung für Selbstvertrauen, Standhaftigkeit und eine eigene Stimme."],
   ["Was ist in GEGENWIND enthalten?", "Drei Monate persönliche 1:1 Begleitung: drei Embodiment-Sessions vor Ort, jeden Monat eine; drei Coaching-Calls à 45 Minuten und ein Workbook. Das gesamte Programm kostet CHF 2’000. Im kostenfreien Vibecall klären wir, ob es zu dir und deinem Anliegen passt."],
-  ["Wo findet es statt?", "In Zürich, Pfingstweidstrasse 31. Die Sessions finden live und in Präsenz statt."],
+  ["Wo findet es statt?", "In Zürich. Die Sessions finden live und in Präsenz statt. Den genauen Ort schicke ich dir nach der Buchung."],
 ];
 
 function CtaBar({ text, button, gold }: { text: string; button: string; gold?: boolean }) {
@@ -897,7 +898,8 @@ function Index() {
         <div className="footer-contact">
           <a href={IG_URL} target="_blank" rel="noopener noreferrer">@carinakolb_</a>
           <a href="tel:+41796126415">079 612 64 15</a>
-          <span>Zürich, Pfingstweidstrasse 31</span>
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          <span>Zürich</span>
         </div>
         <p className="footer-copy">© 2026 Carina Kolb · Zürich</p>
       </footer>

@@ -123,7 +123,7 @@ const Email = ({
 
           <Section style={footer}>
             <Text style={footerText}>
-              Carina Kolb . Eichstutz 12 . 8634 Hombrechtikon
+              Carina Kolb . hallo@carinakolb.ch
               <br />
               <Link href="https://carinakolb.ch" style={footerLink}>
                 carinakolb.ch
