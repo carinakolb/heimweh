@@ -4,13 +4,13 @@ import { useEffect } from "react";
 export const Route = createFileRoute("/buchen")({
   head: () => ({
     meta: [
-      { title: "Vibecall buchen — HEIMWEH | Souverän Sein" },
+      { title: "Vibecall buchen - GEGENWIND | Souverän Sein" },
       {
         name: "description",
         content:
-          "Buche deinen kostenfreien Vibecall mit Carina. Ein 30-minütiges Kennenlernen, um zu spüren, ob HEIMWEH dein Weg ist.",
+          "Buche deinen kostenfreien Vibecall mit Carina. Ein 30-minütiges Kennenlernen, um zu spüren, ob GEGENWIND dein Weg ist.",
       },
-      { property: "og:title", content: "Vibecall buchen — HEIMWEH" },
+      { property: "og:title", content: "Vibecall buchen - GEGENWIND" },
       {
         property: "og:description",
         content: "Kostenfreies 30-Minuten Kennenlerngespräch mit Carina.",
@@ -77,7 +77,7 @@ const CSS = `
 
 function BuchenPage() {
   useEffect(() => {
-    // Calendly inline widget script — provides best inline rendering.
+    // Calendly inline widget script - provides best inline rendering.
     const s = document.createElement("script");
     s.src = "https://assets.calendly.com/assets/external/widget.js";
     s.async = true;
@@ -97,7 +97,7 @@ function BuchenPage() {
           Buche deinen <em>Vibecall</em>
         </h1>
         <p className="bk-sub">
-          30 Minuten, in denen wir uns gegenseitig spüren. Du erzählst mir, was dich bewegt — und wir schauen gemeinsam, ob HEIMWEH der richtige Weg für dich ist.
+          30 Minuten, in denen wir uns gegenseitig spüren. Du erzählst mir, was dich bewegt - und wir schauen gemeinsam, ob GEGENWIND der richtige Weg für dich ist.
         </p>
         <div className="bk-frame">
           <div
