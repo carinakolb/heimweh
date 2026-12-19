@@ -9,7 +9,7 @@ describe("Gespräch oder direkter Kauf", () => {
   });
   it("führt alle anderen Kaufknöpfe direkt zu Carinas Stripe-Zahlungslink", () => {
     for (const label of ["Ich lasse sie raus.", "Ich bleibe stehen.", "Ich steige auf.", "GEGENWIND jetzt buchen"]) {
-      assert.equal(getCtaDestination(label), "https://buy.stripe.com/8x24gA6r950p7Vh7QYcwg00");
+      assert.equal(getCtaDestination(label), "https://buy.stripe.com/6oUcN6f1ccvYc1qdTv0RG01");
     }
   });
 });
