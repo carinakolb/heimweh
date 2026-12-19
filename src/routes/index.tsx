@@ -5,7 +5,8 @@ import bridgeAsset from "@/assets/carina-bridge.jpeg.asset.json";
 import handsAsset from "@/assets/heimweh-hands.jpeg.asset.json";
 import faceAsset from "@/assets/heimweh-face.jpeg.asset.json";
 import waterfallAsset from "@/assets/heimweh-waterfall.jpeg.asset.json";
-import videoAsset from "@/assets/heimweh-video.mp4.asset.json";
+import videoAsset from "@/assets/gegenwind-title.mp4.asset.json";
+import titlePosterAsset from "@/assets/gegenwind-title.jpg.asset.json";
 import video2Asset from "@/assets/heimweh-video-2.mp4.asset.json";
 import video3Asset from "@/assets/heimweh-video-3.mp4.asset.json";
 
@@ -431,7 +432,8 @@ function Index() {
     video.addEventListener("pause", syncPlayingState);
     motionPreference.addEventListener("change", handleMotionPreference);
     document.addEventListener("visibilitychange", handleVisibility);
-    startIfAllowed();
+    handleMotionPreference();
+    syncPlayingState();
 
     return () => {
       video.pause();
@@ -513,7 +515,8 @@ function Index() {
           ref={heroVideoRef}
           data-hero-video
           src={video1}
-          poster={bridgeImg}
+          poster={titlePosterAsset.url}
+          autoPlay
           muted
           loop
           playsInline
