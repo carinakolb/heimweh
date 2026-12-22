@@ -96,6 +96,8 @@ const CSS = `
 .gw .hero-bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center top; z-index:0; }
 .gw .hero::after { content:''; position:absolute; inset:0; z-index:0; pointer-events:none; background:linear-gradient(to bottom, color-mix(in oklab, var(--ink) 50%, transparent) 0%, color-mix(in oklab, var(--ink) 55%, transparent) 50%, color-mix(in oklab, var(--ink) 94%, transparent) 100%); }
 .gw .hero > *:not(.hero-bg) { position:relative; z-index:1; }
+.gw .hero-badge { display:inline-flex; align-self:flex-start; align-items:center; gap:10px; font-family:'Poppins',sans-serif; font-size:12px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-surface); background:var(--gold); padding:11px 20px; margin-bottom:22px; animation:gwUp 1s 0.15s both; }
+.gw .hero-badge::before { content:''; width:8px; height:8px; border-radius:50%; background:var(--brand-surface); }
 .gw .hero-label { font-size:11px; font-weight:500; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold); margin-bottom:18px; animation:gwUp 1s 0.3s both; }
 .gw .hero-title { font-size:clamp(34px,12.4vw,184px); line-height:1; margin-bottom:30px; margin-left:-0.03em; animation:gwUp 1s 0.5s both; }
 .gw .hero-slogan { font-family:'Poppins',sans-serif; font-weight:500; font-style:normal; font-size:clamp(21px,2.6vw,36px); line-height:1.25; color:var(--cream); max-width:900px; animation:gwUp 1s 0.8s both; }
@@ -279,7 +281,7 @@ const CSS = `
 }
 @media (prefers-reduced-motion: reduce) {
   .gw .reveal { opacity:1; transform:none; transition:none; }
-  .gw .hero-label, .gw .hero-title, .gw .hero-slogan, .gw .hero .btn { animation:none; }
+  .gw .hero-badge, .gw .hero-label, .gw .hero-title, .gw .hero-slogan, .gw .hero .btn { animation:none; }
 }
 `;
 
@@ -530,6 +532,7 @@ function Index() {
             {heroPlaying ? <path d="M6 4h4v16H6zm8 0h4v16h-4z" /> : <path d="M7 4v16l14-8z" />}
           </svg>
         </button>
+        <p className="hero-badge">Early Bird noch bis 23.12.</p>
         <p className="hero-label">Für Frauen, die ihren eigenen Weg gehen</p>
         <h1 className="hero-title">Gegen<em>wind</em></h1>
         <p className="hero-slogan">
