@@ -1,15 +1,16 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { getCtaDestination } from "../lib/checkout-links.ts";
 
-describe("Gespräch oder direkter Kauf", () => {
-  it("führt nur Vibecall-Knöpfe zur Gesprächsbuchung", () => {
-    assert.equal(getCtaDestination("Buche einen Vibecall"), "/buchen");
-    assert.equal(getCtaDestination("Buche einen kostenfreien VIBECALL"), "/buchen");
-  });
-  it("führt alle anderen Kaufknöpfe direkt zu Carinas Stripe-Zahlungslink", () => {
-    for (const label of ["Ich lasse sie raus.", "Ich bleibe stehen.", "Ich steige auf.", "GEGENWIND jetzt buchen"]) {
-      assert.equal(getCtaDestination(label), "https://buy.stripe.com/6oUcN6f1ccvYc1qdTv0RG01");
+describe("Alle Knöpfe führen zum Vibecall", () => {
+  it("führt jeden Knopf zur Gesprächsbuchung, keinen zu Stripe", () => {
+    for (const label of ["Buche einen Vibecall", "Ich lasse sie raus.", "Ich bleibe stehen.", "Ich steige auf."]) {
+      assert.equal(getCtaDestination(label), "/buchen");
     }
+  });
+  it("enthält auf der Startseite keinen Stripe-Link", () => {
+    const page = readFileSync(new URL("../routes/index.tsx", import.meta.url), "utf8");
+    assert.equal(/stripe/i.test(page), false);
   });
 });

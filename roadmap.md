@@ -17,5 +17,5 @@
 - [x] Adresse im Rahmenvertrag bestätigt: Pfingstweidstrasse 31, Zürich.
 - [x] Rechnung und Mail nennen Stripe statt ThriveCart als Zahlungsweg.
 - [x] Stripe-Zahlungslink im GEGENWIND-Angebot einsetzen und alte ThriveCart-Einbettung entfernen; kostenfreien Vibecall beibehalten.
-- [x] Nur Vibecall-Knöpfe führen zum Gespräch; alle übrigen Kaufknöpfe führen verteilt über die Seite direkt zu Stripe.
+- [x] Alle Knöpfe führen zum Vibecall; kein Knopf führt mehr direkt zu Stripe.
 - [ ] Weiterleitung nach Stripe-Zahlung auf https://carinakolb.ch/danke?amount=2000: wartet auf Carinas Einstellung im Zahlungslink; keine echte Zahlung geprüft.

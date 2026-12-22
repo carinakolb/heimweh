@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { getCtaDestination, STRIPE_PAYMENT_URL } from "@/lib/checkout-links";
 import bridgeAsset from "@/assets/carina-bridge.jpeg.asset.json";
 import handsAsset from "@/assets/heimweh-hands.jpeg.asset.json";
 import faceAsset from "@/assets/heimweh-face.jpeg.asset.json";
@@ -384,12 +383,11 @@ const FAQ: Array<[string, string]> = [
 ];
 
 function CtaBar({ text, button, gold }: { text: string; button: string; gold?: boolean }) {
-  const destination = getCtaDestination(button);
   const buttonClass = gold ? "btn btn-dark reveal d1" : "btn btn-gold reveal d1";
   return (
     <div className={gold ? "cta-bar gold" : "cta-bar"}>
       <p className="cta-bar-text reveal">{text}</p>
-      {destination === "/buchen" ? <Link to="/buchen" className={buttonClass}>{button}</Link> : <a href={destination} className={buttonClass}>{button}</a>}
+      <Link to="/buchen" className={buttonClass}>{button}</Link>
     </div>
   );
 }
@@ -590,7 +588,7 @@ function Index() {
           Die Frau in deinem Kopf ist stark, mutig und unerschütterlich.<br />
           <em>Es gibt sie. Sie kam nur noch nie raus.</em>
         </p>
-        <a href={STRIPE_PAYMENT_URL} className="btn btn-gold reveal d1">Ich lasse sie raus.</a>
+        <Link to="/buchen" className="btn btn-gold reveal d1">Ich lasse sie raus.</Link>
       </section>
 
       {/* SÄTZE */}
@@ -660,7 +658,7 @@ function Index() {
         <span className="label reveal">Und dann</span>
         <p className="shout reveal d1">dreht <em>der Wind.</em></p>
         <p className="reveal d2">Nicht weil plötzlich alle einverstanden sind. Sondern weil du stehen bleibst.</p>
-        <a href={STRIPE_PAYMENT_URL} className="btn btn-gold reveal d3">Ich bleibe stehen.</a>
+        <Link to="/buchen" className="btn btn-gold reveal d3">Ich bleibe stehen.</Link>
       </section>
 
       {/* DESIRE */}
@@ -831,10 +829,8 @@ function Index() {
           <div className="price reveal">
             <p className="price-amount">CHF 2’000</p>
             <p className="price-note">Für das gesamte Programm über 3 Monate.<br />3 Embodiment-Sessions vor Ort · 3 Coaching-Calls à 45 Minuten · 1 Workbook</p>
-            <p className="offer-b" style={{ marginBottom: 24 }}>Bereit für deinen eigenen Weg? Buche GEGENWIND direkt und bezahle über Stripe.</p>
-            <a href={STRIPE_PAYMENT_URL} className="btn btn-gold">GEGENWIND jetzt buchen</a>
-            <p className="offer-b" style={{ marginTop: 24 }}>Noch nicht sicher? Im kostenfreien Vibecall schauen wir gemeinsam, ob GEGENWIND zu dir passt.</p>
-            <Link to="/buchen" className="btn btn-dark" style={{ marginTop: 16 }}>Buche einen kostenfreien Vibecall</Link>
+            <p className="offer-b" style={{ marginBottom: 24 }}>Bereit für deinen eigenen Weg? Im kostenfreien Vibecall schauen wir gemeinsam, ob GEGENWIND zu dir passt.</p>
+            <Link to="/buchen" className="btn btn-gold">Buche einen kostenfreien Vibecall</Link>
           </div>
         </div>
       </section>
@@ -895,11 +891,11 @@ function Index() {
             Stell dich in den Wind.
           </p>
           <div className="reveal d3">
-            <a href={STRIPE_PAYMENT_URL} className="btn btn-gold">Ich steige auf. Jetzt buchen.</a>
+            <Link to="/buchen" className="btn btn-gold">Ich steige auf.</Link>
           </div>
           <p className="final-details reveal">
             3 Monate persönliche 1:1 Begleitung mit Carina Kolb · CHF 2’000<br />
-            Direkt buchen oder vorher im kostenfreien Vibecall kennenlernen.
+            Dein erster Schritt: ein kostenfreier Vibecall.
           </p>
         </div>
       </section>
