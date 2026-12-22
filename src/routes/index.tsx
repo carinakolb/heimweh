@@ -840,6 +840,7 @@ function Index() {
           </div>
           <div className="price reveal">
             <p className="price-amount">CHF 2’000</p>
+            <p className="price-note" style={{ color: "var(--gold)", fontWeight: 600, marginBottom: 8 }}>Early-Bird-Preis bis 23.12.</p>
             <p className="price-note">Für das gesamte Programm über 3 Monate.<br />3 Embodiment-Sessions vor Ort · 3 Coaching-Calls à 45 Minuten · 1 Workbook</p>
             <p className="offer-b" style={{ marginBottom: 24 }}>Bereit für deinen eigenen Weg? Im kostenfreien Vibecall schauen wir gemeinsam, ob GEGENWIND zu dir passt.</p>
             <Link to="/buchen" className="btn btn-gold">Buche einen kostenfreien Vibecall</Link>
@@ -907,6 +908,7 @@ function Index() {
           </div>
           <p className="final-details reveal">
             3 Monate persönliche 1:1 Begleitung mit Carina Kolb · CHF 2’000<br />
+            <strong style={{ color: "var(--gold)" }}>Early-Bird-Preis bis 23.12.</strong><br />
             Dein erster Schritt: ein kostenfreier Vibecall.
           </p>
         </div>
