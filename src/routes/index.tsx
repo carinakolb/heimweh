@@ -381,7 +381,7 @@ const FAQ: Array<[string, string]> = [
   ["Was passiert in einer Session?", "Wir arbeiten mit deinem Körper, deinen Emotionen und deiner Stimme. Genau mit den Momenten, in denen du dich sonst zurückhältst. Es ist kein reines Gespräch, sondern ein gehaltener Prozess."],
   ["Muss ich schon Erfahrung mit Körperarbeit haben?", "Nein. Du wirst achtsam begleitet. Du musst nichts richtig machen und nichts leisten."],
   ["Ist GEGENWIND Therapie?", "Nein. GEGENWIND ersetzt keine Psychotherapie. Es ist eine körperorientierte Begleitung für Selbstvertrauen, Standhaftigkeit und eine eigene Stimme."],
-  ["Was ist in GEGENWIND enthalten?", "Drei Monate persönliche 1:1 Begleitung: drei Embodiment-Sessions vor Ort, jeden Monat eine; drei Coaching-Calls à 45 Minuten und ein Workbook. Das gesamte Programm kostet CHF 2’000. Im kostenfreien Vibecall klären wir, ob es zu dir und deinem Anliegen passt."],
+  ["Was ist in GEGENWIND enthalten?", "Drei Monate persönliche 1:1 Begleitung: drei Embodiment-Sessions vor Ort, jeden Monat eine; drei Coaching-Calls à 45 Minuten und ein Workbook. Im kostenfreien Vibecall klären wir, ob es zu dir und deinem Anliegen passt."],
   ["Wo findet es statt?", "In Zürich. Die Sessions finden live und in Präsenz statt. Den genauen Ort schicke ich dir nach der Buchung."],
 ];
 
@@ -839,8 +839,8 @@ function Index() {
             <p className="offer-b">Körperarbeit, Coaching und Reflexion greifen ineinander. Für mehr Vertrauen in dich und einen Weg, der zu deinen Werten passt, auch wenn nicht alle mitgehen.</p>
           </div>
           <div className="price reveal">
-            <p className="price-amount">CHF 2’000</p>
-            <p className="price-note" style={{ color: "var(--gold)", fontWeight: 600, marginBottom: 8 }}>Early-Bird-Preis bis 23.12.</p>
+            <p className="price-amount" style={{ fontSize: "clamp(40px,7vw,96px)", textTransform: "uppercase" }}>Early Bird</p>
+            <p className="price-note" style={{ color: "var(--gold)", fontWeight: 600, marginBottom: 8 }}>Noch bis 23.12.</p>
             <p className="price-note">Für das gesamte Programm über 3 Monate.<br />3 Embodiment-Sessions vor Ort · 3 Coaching-Calls à 45 Minuten · 1 Workbook</p>
             <p className="offer-b" style={{ marginBottom: 24 }}>Bereit für deinen eigenen Weg? Im kostenfreien Vibecall schauen wir gemeinsam, ob GEGENWIND zu dir passt.</p>
             <Link to="/buchen" className="btn btn-gold">Buche einen kostenfreien Vibecall</Link>
@@ -907,8 +907,8 @@ function Index() {
             <Link to="/buchen" className="btn btn-gold">Ich steige auf.</Link>
           </div>
           <p className="final-details reveal">
-            3 Monate persönliche 1:1 Begleitung mit Carina Kolb · CHF 2’000<br />
-            <strong style={{ color: "var(--gold)" }}>Early-Bird-Preis bis 23.12.</strong><br />
+            3 Monate persönliche 1:1 Begleitung mit Carina Kolb<br />
+            <strong style={{ color: "var(--gold)" }}>Early Bird noch bis 23.12.</strong><br />
             Dein erster Schritt: ein kostenfreier Vibecall.
           </p>
         </div>
