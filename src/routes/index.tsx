@@ -85,7 +85,8 @@ const CSS = `
 .gw .nav-cta { font-size:11px; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:var(--brand-surface); background:var(--gold); text-decoration:none; padding:11px 20px; transition:background 0.3s; white-space:nowrap; }
 .gw .nav-cta:hover { background:var(--gold-l); }
 
-.gw .btn { display:inline-flex; align-items:center; justify-content:center; text-align:center; min-height:56px; font-family:'Poppins',sans-serif; font-size:12px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; text-decoration:none; padding:18px 44px; transition:transform 0.3s, background 0.3s, color 0.3s; cursor:pointer; }
+.gw .btn { display:inline-flex; align-items:center; justify-content:center; text-align:center; min-height:56px; font-family:'Poppins',sans-serif; font-size:12px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; text-decoration:none; padding:18px 44px; min-width:340px; max-width:100%; transition:transform 0.3s, background 0.3s, color 0.3s; cursor:pointer; }
+.gw .hero .btn { align-self:flex-start; margin-top:36px; animation:gwUp 1s 1s both; }
 .gw .btn-gold { background:var(--gold); color:var(--brand-surface); }
 .gw .btn-gold:hover { background:var(--gold-l); transform:translateY(-2px); }
 .gw .btn-dark { background:var(--ink); color:var(--brand-surface); }
@@ -260,7 +261,9 @@ const CSS = `
   .gw .card { padding:36px 26px; }
   .gw .saetze li { gap:14px; }
   .gw .cta-bar { padding:44px 24px; flex-direction:column; align-items:flex-start; }
-  .gw .cta-bar .btn, .gw .turn .btn, .gw .final .btn, .gw .price .btn, .gw .punch .btn { width:100%; padding:18px 24px; }
+  .gw .btn { min-width:0; }
+  .gw .cta-bar .btn, .gw .turn .btn, .gw .final .btn, .gw .price .btn, .gw .punch .btn, .gw .hero .btn { width:100%; padding:18px 24px; }
+  .gw .price { padding-left:0; padding-right:0; }
   .gw .turn { padding:96px 24px; }
   .gw .final { padding:110px 24px; }
   .gw .notbox, .gw .why { padding:30px 24px; }
@@ -276,7 +279,7 @@ const CSS = `
 }
 @media (prefers-reduced-motion: reduce) {
   .gw .reveal { opacity:1; transform:none; transition:none; }
-  .gw .hero-label, .gw .hero-title, .gw .hero-slogan { animation:none; }
+  .gw .hero-label, .gw .hero-title, .gw .hero-slogan, .gw .hero .btn { animation:none; }
 }
 `;
 
@@ -532,6 +535,7 @@ function Index() {
         <p className="hero-slogan">
           Wie du mit dem Gegenwind <b>aufsteigst</b>, statt dich von ihm auf den Boden drücken zu lassen.
         </p>
+        <Link to="/buchen" className="btn btn-gold">Ich will aufsteigen.</Link>
       </header>
 
       <div className="strip" aria-label="Zu leise, zu anders, zu viel? Genau richtig.">
@@ -561,6 +565,8 @@ function Index() {
       <Media size="media-video" caption="Du musst nicht zurück. Du darfst deinen Weg gehen.">
         <img src={bridgeImg} alt="Frau geht entschlossen ihren eigenen Weg" loading="lazy" />
       </Media>
+
+      <CtaBar gold text="Leise war gestern." button="Ich mache das nicht mehr mit." />
 
       {/* SPIEGEL */}
       <section id="kennst" className="dark-panel">
@@ -606,6 +612,8 @@ function Index() {
           <p className="statement reveal">Ohne Herzrasen. <em>Ohne dich danach drei Tage lang zu erklären.</em></p>
         </div>
       </section>
+
+      <CtaBar text="Deine Stimme zählt." button="Ich sage es laut." />
 
       <Media size="media-tall" caption="Bei dir bleiben. Auch wenn es stürmt.">
         <img src={handsImg} alt="Hände, die den eigenen Bauch halten" loading="lazy" />
@@ -717,6 +725,8 @@ function Index() {
         </div>
       </section>
 
+      <CtaBar gold text="Stand. Stimme. Aufwind." button="Ich werde standhaft." />
+
       <Media size="media-video" caption="Schwach sein dürfen. Und trotzdem vorangehen.">
         <video src={video2} muted loop playsInline autoPlay preload="auto" className="video-up" />
       </Media>
@@ -786,6 +796,8 @@ function Index() {
           </div>
         </div>
       </section>
+
+      <CtaBar gold text="Jetzt bist du dran." button="Ich halte mich nicht mehr klein." />
 
       <Media size="media-tall" caption="Du darfst gesehen werden.">
         <img src={faceImg} alt="Frau mit geschlossenen Augen, ganz bei sich" loading="lazy" />
